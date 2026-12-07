@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Caihe Tech content builder (no third-party dependencies).
+
+Write a Markdown file in content/posts/, then run:  python3 build.py
+Generates: guides/<slug>.html, guides/index.html, sitemap.xml, robots.txt,
+llms.txt, feed.xml, and refreshes the "latest guides" block on index.html.
+"""
+import html, json, re, sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+POSTS = CONTENT / "posts"
+OUT = ROOT / "guides"
+SITE = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
+BASE = SITE["url"].rstrip("/")
+REQUIRED = ["title", "slug", "description", "category", "date", "summary"]
+
+# ---------------------------------------------------------------- markdown
+def inline(t):
+    t = html.escape(t, quote=False)
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", r'<img src="\2" alt="\1" loading="lazy">', t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![*\w])\*([^*]+)\*(?!\w)", r"<em>\1</em>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    return t
+
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+def md_to_html(md):
+    lines, out, i, toc = md.split("\n"), [], 0, []
+    while i < len(lines):
+        ln = lines[i].rstrip()
+        if not ln.strip():
+            i += 1; continue
+        m = re.match(r"^(#{2,4})\s+(.*)$", ln)
+        if m:
+            lvl, txt = len(m.group(1)), m.group(2).strip()
+            hid = slugify(txt)
+            if lvl == 2: toc.append((hid, txt))
+            out.append(f'<h{lvl} id="{hid}">{inline(txt)}</h{lvl}>'); i += 1; continue
+        if ln.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            rows = [r for r in rows if not all(re.match(r"^:?-{2,}:?$", c) for c in r)]
+            h = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
+            b = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+            out.append(f'<div class="tbl"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'); continue
+        if re.match(r"^\s*([-*]|\d+\.)\s+", ln):
+            tag = "ol" if re.match(r"^\s*\d+\.", ln) else "ul"; items = []
+            while i < len(lines) and re.match(r"^\s*([-*]|\d+\.)\s+", lines[i]):
+                items.append(re.sub(r"^\s*([-*]|\d+\.)\s+", "", lines[i])); i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); continue
+        if ln.startswith(">"):
+            q = []
+            while i < len(lines) and lines[i].startswith(">"):
+                q.append(lines[i][1:].strip()); i += 1
+            out.append(f'<aside class="tip">{inline(" ".join(q))}</aside>'); continue
+        para = []
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{2,4}\s|\||>|\s*([-*]|\d+\.)\s)", lines[i]):
+            para.append(lines[i].strip()); i += 1
+        out.append(f"<p>{inline(' '.join(para))}</p>")
+    return "\n".join(out), toc
+
+def parse_post(path):
+    raw = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    if not m: sys.exit(f"[error] {path.name}: missing front matter (--- ... ---)")
+    meta = {}
+    for ln in m.group(1).split("\n"):
+        if ":" in ln:
+            k, v = ln.split(":", 1); meta[k.strip()] = v.strip().strip('"')
+    miss = [k for k in REQUIRED if not meta.get(k)]
+    if miss: sys.exit(f"[error] {path.name}: missing fields {miss}")
+    if meta["category"] not in SITE["categories"]:
+        sys.exit(f"[error] {path.name}: category must be one of {list(SITE['categories'])}")
+    if meta.get("draft", "").lower() == "true": return None
+    body = m.group(2)
+    faq = []
+    fm = re.search(r"^## FAQ\s*$(.*?)(?=^## |\Z)", body, re.S | re.M)
+    if fm:
+        for q, a in re.findall(r"^### (.+?)\n(.*?)(?=^### |\Z)", fm.group(1), re.S | re.M):
+            faq.append((q.strip(), " ".join(a.split())))
+    meta["html"], meta["toc"] = md_to_html(body)
+    meta["faq"] = faq
+    meta["updated"] = meta.get("updated") or meta["date"]
+    meta["url"] = f"/guides/{meta['slug']}.html"
+    meta["words"] = len(re.findall(r"\w+", body))
+    return meta
+
+# ---------------------------------------------------------------- layout
+CSS = """:root{--g:#00b894;--gd:#00916f;--ink:#1f2a2e;--mut:#5f6b70;--bg:#f5f7f8;--line:#e3e7e9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+h1,h2,h3,h4{font-family:Oswald,sans-serif;line-height:1.2}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:#cfd8dc;font-size:13px}.top .wrap{display:flex;gap:20px;justify-content:flex-end;padding:7px 20px}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Oswald;font-size:24px;font-weight:700}.logo span{color:var(--g)}nav a{margin-left:24px;font-weight:500;font-size:15px}nav a:hover{color:var(--g)}
+.btn{display:inline-block;background:var(--g);color:#fff!important;padding:11px 22px;border-radius:6px;font-weight:600}.btn:hover{background:var(--gd)}
+.crumb{font-size:13px;color:var(--mut);padding:18px 0 0}.crumb a{color:var(--gd)}
+.post{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding:10px 0 60px}
+.post h1{font-size:42px;margin:.3em 0}.meta{color:var(--mut);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+.meta b{color:var(--g);text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.answer{background:#f0faf7;border-left:4px solid var(--g);border-radius:8px;padding:18px 22px;margin:24px 0;font-size:17px}.answer b{display:block;font-family:Oswald;color:var(--gd);margin-bottom:4px}
+.body h2{font-size:28px;margin-top:42px}.body h3{font-size:20px;margin-top:28px}.body p,.body li{color:#3a4448;font-size:16.5px}.body a{color:var(--gd);text-decoration:underline}
+.body img{border-radius:10px;margin:24px 0}.tbl{overflow-x:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--ink);color:#fff;text-align:left;padding:11px 14px;font-family:Oswald;font-weight:500}td{border-bottom:1px solid var(--line);padding:11px 14px;vertical-align:top}tr:nth-child(even) td{background:var(--bg)}
+.tip{background:#fff8e6;border:1px solid #f3dfa6;border-radius:8px;padding:14px 18px;margin:20px 0}
+aside.side>div{background:var(--bg);border-radius:12px;padding:22px;margin-bottom:20px}aside.side{position:sticky;top:90px;height:fit-content}
+aside.side h4{margin:0 0 10px;font-size:17px}aside.side a{display:block;padding:5px 0;font-size:14px;color:var(--mut)}aside.side a:hover{color:var(--g)}
+.cta{background:var(--ink)!important;color:#cfd8dc}.cta h4{color:#fff}.cta p{font-size:14px}
+.author{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px;color:var(--mut)}
+.author i{font-size:30px;color:var(--g)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.07)}.card small{color:var(--g);font-weight:700;text-transform:uppercase;font-size:12px}
+.card h3{font-size:18px;margin:6px 0}.card p{color:var(--mut);font-size:14px;margin:0}
+.hub-hero{background:linear-gradient(120deg,#f0faf7,#fff 60%);padding:56px 0 36px}.hub-hero h1{font-size:46px;margin:.2em 0}.hub-hero p{color:var(--mut);max-width:680px;font-size:17px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.cats button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:70px}
+footer{background:var(--ink);color:#cfd8dc;padding:40px 0 24px;font-size:14px}footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:30px}
+footer h4{color:#fff;margin:0 0 12px}footer a{display:block;margin:5px 0}.copy{border-top:1px solid #36454b;margin-top:26px;padding-top:16px;text-align:center;color:#8a9a9f}
+@media(max-width:900px){.post{grid-template-columns:1fr}aside.side{position:static}.related,.hub{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}.post h1,.hub-hero h1{font-size:32px}footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.related,.hub{grid-template-columns:1fr}}"""
+
+def e(s): return html.escape(str(s), quote=True)
+
+def head(title, desc, canon, img, schemas, extra=""):
+    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{img}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Caihe Tech Guides" href="{BASE}/feed.xml">
+{extra}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+{ld}
+<style>{CSS}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="mailto:{SITE['email']}"><i class="fas fa-envelope"></i> {SITE['email']}</a><a href="{SITE['whatsapp_link']}"><i class="fab fa-whatsapp"></i> {SITE['whatsapp']}</a></div></div>
+<header><div class="wrap"><a class="logo" href="/">CAIHE<span>TECH</span></a>
+<nav><a href="/stickers.html">Stickers</a><a href="/roll-labels.html">Roll Labels</a><a href="/guides/">Guides</a><a href="/factory.html">Factory</a><a class="btn" href="/#quote">Get a Quote</a></nav></div></header>
+"""
+
+def foot():
+    return f"""<footer><div class="wrap"><div class="cols">
+<div><div class="logo" style="color:#fff">CAIHE<span>TECH</span></div><p>{e(SITE['summary'])}</p></div>
+<div><h4>Products</h4><a href="/stickers.html">Custom Stickers</a><a href="/roll-labels.html">Roll Labels</a><a href="/manuals.html">Manuals</a><a href="/labeling-machine.html">Labeling Machines</a></div>
+<div><h4>Learn</h4><a href="/guides/">All Guides</a><a href="/factory.html">Factory</a><a href="/feed.xml">RSS</a></div>
+<div><h4>Contact</h4><a href="mailto:{SITE['email']}">{SITE['email']}</a><a href="{SITE['whatsapp_link']}">WhatsApp {SITE['whatsapp']}</a><span>{SITE['city']}, China</span></div>
+</div><div class="copy">&copy; {date.today().year} Caihe Tech. All Rights Reserved.</div></div></footer>
+</body></html>"""
+
+ORG = {"@type": "Organization", "name": SITE["name"], "legalName": SITE["legal_name"], "url": BASE + "/",
+       "email": SITE["email"], "telephone": SITE["whatsapp"],
+       "address": {"@type": "PostalAddress", "addressLocality": SITE["city"], "addressCountry": SITE["country"]}}
+
+def card(p):
+    return (f'<a class="card" href="{p["url"]}" data-cat="{p["category"]}"><small>{e(SITE["categories"][p["category"]])}</small>'
+            f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p></a>')
+
+def render_post(p, posts):
+    canon = BASE + p["url"]; img = p.get("image") or SITE["default_image"]
+    schemas = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": p["title"], "description": p["description"],
+         "image": BASE + img, "datePublished": p["date"], "dateModified": p["updated"], "mainEntityOfPage": canon,
+         "keywords": p.get("keywords", ""), "articleSection": SITE["categories"][p["category"]], "wordCount": p["words"],
+         "author": {"@type": "Organization", "name": SITE["author"], "url": BASE + "/factory.html"}, "publisher": ORG},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"},
+            {"@type": "ListItem", "position": 3, "name": p["title"], "item": canon}]}]
+    if p["faq"]:
+        schemas.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
+    same = [x for x in posts if x is not p and x["category"] == p["category"]]
+    rel = (same + [x for x in posts if x is not p and x not in same])[:3]
+    toc = "".join(f'<a href="#{h}">{e(t)}</a>' for h, t in p["toc"])
+    hero = f'<img src="{img}" alt="{e(p["title"])}" style="border-radius:12px;margin:22px 0">' if p.get("image") else ""
+    return head(f'{p["title"]} | Caihe Tech', p["description"], canon, img, schemas) + f"""
+<div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / {e(SITE['categories'][p['category']])}</div>
+<div class="post"><article>
+<div class="meta"><b>{e(SITE['categories'][p['category']])}</b><span><i class="far fa-calendar"></i> Updated <time datetime="{p['updated']}">{p['updated']}</time></span><span><i class="far fa-clock"></i> {max(1, p['words']//220)} min read</span></div>
+<h1>{e(p['title'])}</h1>
+<div class="answer"><b>Quick answer</b>{inline(p['summary'])}</div>
+{hero}<div class="body">
+{p['html']}
+</div>
+<div class="author"><i class="fas fa-user-gear"></i><div><b>{e(SITE['author'])}</b><br>Written by the team that prints and ships these labels in our Dongguan factory. Published {p['date']}.</div></div>
+</article>
+<aside class="side">
+{'<div><h4>On this page</h4>' + toc + '</div>' if toc else ''}
+<div class="cta"><h4>Need a quote?</h4><p>Free samples (you only pay shipping), free cut-line proof, bulk in about 7 days.</p><a class="btn" href="/#quote">Get a Free Quote</a></div>
+</aside></div>
+<h2>Related guides</h2><div class="related" style="margin-bottom:60px">{''.join(card(x) for x in rel)}</div></div>
+""" + foot()
+
+def render_hub(posts):
+    canon = BASE + "/guides/"
+    schemas = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Sticker & Label Guides", "url": canon,
+                "publisher": ORG, "hasPart": [{"@type": "Article", "headline": p["title"], "url": BASE + p["url"]} for p in posts[:50]]}]
+    used = [c for c in SITE["categories"] if any(p["category"] == c for p in posts)]
+    btns = '<button class="on" data-c="all">All</button>' + "".join(f'<button data-c="{c}">{e(SITE["categories"][c])}</button>' for c in used)
+    return head("Sticker & Label Guides: Materials, Formats, Pricing | Caihe Tech",
+                "Practical guides from a sticker and label factory: materials, die cut vs kiss cut, roll labels, pricing, artwork and troubleshooting.",
+                canon, SITE["default_image"], schemas) + f"""
+<section class="hub-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Guides</div>
+<h1>Sticker &amp; Label Guides</h1><p>Straight answers from the people who print the labels: which material to choose, how to prepare artwork, what affects price and how to fix common problems.</p>
+<div class="cats">{btns}</div></div></section>
+<div class="wrap"><div class="hub">{''.join(card(p) for p in posts)}</div></div>
+<script>document.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.hub .card').forEach(c=>c.style.display=(b.dataset.c==='all'||c.dataset.cat===b.dataset.c)?'':'none')}})</script>
+""" + foot()
+
+# ---------------------------------------------------------------- feeds
+def sitemap(posts):
+    rows = [(BASE + s["path"], date.today().isoformat(), s["priority"]) for s in SITE["static_pages"]]
+    rows += [(BASE + p["url"], p["updated"], "0.7") for p in posts if p.get("source") != "legacy"]
+    rows += [(BASE + p["url"], p["updated"], "0.5") for p in posts if p.get("source") == "legacy"]
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, d, pr in rows)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
+
+def robots():
+    return f"""User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /archives/
+
+# AI search and answer engines are welcome to read and cite our guides
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: {BASE}/sitemap.xml
+"""
+
+def llms(posts):
+    L = [f"# {SITE['name']} ({SITE['legal_name']})", "", f"> {SITE['summary']}", "", "## Key facts"]
+    L += [f"- {f}" for f in SITE["facts"]]
+    L += ["", f"Contact: {SITE['email']} | WhatsApp {SITE['whatsapp']} | Quote form: {BASE}/#quote", "", "## Main pages"]
+    L += [f"- [{s['title']}]({BASE}{s['path']}): {s['summary']}" for s in SITE["static_pages"]]
+    L += ["", "## Guides"]
+    L += [f"- [{p['title']}]({BASE}{p['url']}): {p['description']}" for p in posts]
+    return "\n".join(L) + "\n"
+
+def rss(posts):
+    items = "".join(f"<item><title>{e(p['title'])}</title><link>{BASE}{p['url']}</link><guid>{BASE}{p['url']}</guid>"
+                    f"<pubDate>{p['date']}</pubDate><description>{e(p['description'])}</description></item>\n" for p in posts[:30])
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Caihe Tech Sticker &amp; Label Guides</title>'
+            f'<link>{BASE}/guides/</link><description>Guides from a sticker and label factory</description>\n{items}</channel></rss>\n')
+
+def refresh_home(posts):
+    idx = ROOT / "index.html"; s = idx.read_text(encoding="utf-8")
+    a, b = "<!-- GUIDES:START -->", "<!-- GUIDES:END -->"
+    if a not in s:
+        print("[warn] index.html has no GUIDES markers; homepage not refreshed"); return
+    cards = "".join(f'<a class="guide" href="{p["url"]}"><small>{e(SITE["categories"][p["category"]])}</small><h3>{e(p["title"])}</h3><span>Read guide →</span></a>\n'
+                    for p in posts[:SITE["home_guides_count"]])
+    s = re.sub(re.escape(a) + ".*?" + re.escape(b), a + "\n" + cards + b, s, flags=re.S)
+    idx.write_text(s, encoding="utf-8")
+
+# ---------------------------------------------------------------- main
+def main():
+    OUT.mkdir(exist_ok=True)
+    new = [p for p in (parse_post(f) for f in sorted(POSTS.glob("*.md"))) if p]
+    slugs = [p["slug"] for p in new]
+    dup = {s for s in slugs if slugs.count(s) > 1}
+    if dup: sys.exit(f"[error] duplicate slug: {dup}")
+    new.sort(key=lambda p: (p["updated"], p["date"]), reverse=True)
+    for p in new:
+        (OUT / f"{p['slug']}.html").write_text(render_post(p, new), encoding="utf-8")
+    legacy = json.loads((CONTENT / "legacy.json").read_text(encoding="utf-8"))
+    for l in legacy: l.update(source="legacy", updated=l["date"])
+    allp = new + legacy
+    (OUT / "index.html").write_text(render_hub(allp), encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text(sitemap(allp), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(llms(allp), encoding="utf-8")
+    (ROOT / "feed.xml").write_text(rss(new), encoding="utf-8")
+    refresh_home(allp)
+    print(f"[ok] {len(new)} new guides + {len(legacy)} legacy articles -> guides/, sitemap.xml, robots.txt, llms.txt, feed.xml")
+    for p in new: print(f"     {p['updated']}  {p['url']}  ({p['words']} words, {len(p['faq'])} FAQ)")
+
+if __name__ == "__main__":
+    main()

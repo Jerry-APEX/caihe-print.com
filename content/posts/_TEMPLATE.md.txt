@@ -1,0 +1,37 @@
+---
+title: Question-style title buyers actually search, under 60 characters
+slug: lowercase-words-joined-by-dashes
+description: 140-155 characters. Say who it is for and what they will learn.
+category: materials
+date: 2026-12-07
+updated: 2026-12-07
+keywords: main keyword, second keyword, long-tail keyword
+image: /images/material-white-bopp.webp
+summary: 40-60 word direct answer to the title. AI search engines quote this block, so state the conclusion and the key numbers first.
+draft: false
+---
+
+Short intro: who has this problem and what this guide answers.
+
+## Main comparison or answer
+
+| Option | Best for | Watch out for |
+| --- | --- | --- |
+| A | ... | ... |
+| B | ... | ... |
+
+## How we handle it in our factory
+
+Real experience: machines, materials, real lead times. Only facts you can stand behind.
+
+> Tip: one practical tip a buyer can use today.
+
+## FAQ
+
+### First question a buyer asks?
+Answer in 1-3 sentences.
+
+### Second question?
+Answer in 1-3 sentences.
+
+Ready to order? [Get a free quote](/#quote) or [request free samples](/#quote).

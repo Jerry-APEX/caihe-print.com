@@ -1,0 +1,46 @@
+{
+  "name": "Caihe Tech",
+  "legal_name": "Dongguan Caihe Printing Co., Ltd.",
+  "url": "https://www.caihe-print.com",
+  "email": "qq280709358@gmail.com",
+  "whatsapp": "+86 191 2071 9547",
+  "whatsapp_link": "https://wa.me/8619120719547",
+  "city": "Dongguan",
+  "country": "CN",
+  "author": "Caihe Tech Label Engineering Team",
+  "default_image": "/images/stickers-hero-main.webp",
+  "home_guides_count": 6,
+  "summary": "Caihe Tech is a sticker and label printing factory in Dongguan, China. We print custom die-cut, kiss-cut, holographic, clear and waterproof vinyl stickers, sticker sheets and roll labels for brands worldwide, and also build labeling, die-cutting and screen printing machines.",
+  "facts": [
+    "Printing since 2005, 18+ years of experience",
+    "Own 20,000 square meter factory in Dongguan, China",
+    "ISO 9001:2015 certified quality system",
+    "HP Indigo 25K digital press, Heidelberg XL 105 offset and 10+ flexo lines",
+    "No MOQ on standard vinyl stickers",
+    "Free samples, customer pays shipping only; samples usually ready in 4-5 days depending on quantity",
+    "Bulk production usually takes about 7 days depending on quantity",
+    "Shipping by DHL, FedEx or UPS express (as fast as 2-3 days), air freight (usually 7-9 days) or sea freight for large volumes",
+    "Accepted artwork: AI, PDF or EPS preferred; 300dpi PNG also works; free cut-line proof before printing"
+  ],
+  "categories": {
+    "ordering": "Ordering & Pricing",
+    "materials": "Materials & Finishes",
+    "formats": "Formats & Shapes",
+    "applications": "By Application",
+    "printing": "Printing Technology",
+    "troubleshooting": "Troubleshooting",
+    "machinery": "Labeling Machinery",
+    "sustainability": "Sustainability"
+  },
+  "static_pages": [
+    {"path": "/", "priority": "1.0", "title": "Custom Stickers & Roll Labels Manufacturer", "summary": "Home: sticker types, shapes, materials, uses, lead time, shipping, FAQ and quote form."},
+    {"path": "/stickers.html", "priority": "0.9", "title": "Custom Die Cut Stickers", "summary": "Die-cut, kiss-cut, holographic, clear, transfer and epoxy stickers."},
+    {"path": "/roll-labels.html", "priority": "0.9", "title": "Custom Roll Labels", "summary": "Roll labels in BOPP, paper and PET for hand or automatic application."},
+    {"path": "/guides/", "priority": "0.8", "title": "Sticker & Label Guides", "summary": "Buying guides, material comparisons and troubleshooting articles."},
+    {"path": "/factory.html", "priority": "0.7", "title": "About the Factory", "summary": "Factory, equipment and quality control."},
+    {"path": "/manuals.html", "priority": "0.6", "title": "Instruction Manuals & Brochures", "summary": "Booklets, folded guides and inserts."},
+    {"path": "/labeling-machine.html", "priority": "0.6", "title": "Automatic Labeling Machines", "summary": "Round bottle and flat surface labelers."},
+    {"path": "/die-cutter.html", "priority": "0.5", "title": "Digital Die-Cutting Machine", "summary": "Roll label die cutter without physical dies."},
+    {"path": "/screen-printer.html", "priority": "0.5", "title": "Roll-to-Roll Screen Printer", "summary": "Screen printing machine with CCD registration."}
+  ]
+}

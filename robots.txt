@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /archives/
+
+# AI search and answer engines are welcome to read and cite our guides
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://www.caihe-print.com/sitemap.xml
