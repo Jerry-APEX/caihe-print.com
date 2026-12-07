@@ -301,6 +301,7 @@ def main():
     (ROOT / "llms.txt").write_text(llms(allp), encoding="utf-8")
     (ROOT / "feed.xml").write_text(rss(new), encoding="utf-8")
     refresh_home(allp)
+    import tracking; tracking.main()
     print(f"[ok] {len(new)} new guides + {len(legacy)} legacy articles -> guides/, sitemap.xml, robots.txt, llms.txt, feed.xml")
     for p in new: print(f"     {p['updated']}  {p['url']}  ({p['words']} words, {len(p['faq'])} FAQ)")
 
