@@ -82,6 +82,21 @@ table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:12px
 html{scroll-padding-top:80px}.mnav{display:none}
 @media(max-width:900px){.mnav{display:flex;gap:20px;overflow-x:auto;padding:10px 20px;border-top:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap}html{scroll-padding-top:120px}}
 @media(max-width:560px){section{padding:48px 0}.grid.g4,.uses{grid-template-columns:1fr 1fr;gap:12px}.card div{padding:12px}.use{padding:14px}.head h2{font-size:28px}table.cmp th,table.cmp td{padding:9px 7px;font-size:13px}.quoteform .full{grid-column:auto}}
+.finder{background:var(--ink);color:#fff;padding:44px 0}
+.finder h2{color:#fff;text-align:center;margin-bottom:6px}.finder p.sub{text-align:center;color:#b8c4c8;margin:0 0 26px}
+.fsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fstep{background:#2a373c;border-radius:12px;padding:18px}
+.fstep b{display:block;font-family:Oswald;font-size:18px;margin-bottom:10px}.fstep b em{font-style:normal;color:var(--g);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:#fff;color:var(--ink);border:2px solid transparent;border-radius:30px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:Inter}
+.opts button.on{border-color:var(--g);background:#e8fbf5}
+.fgo{text-align:center;margin-top:24px}.fgo small{display:block;color:#b8c4c8;margin-top:8px}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff;transition:.2s}
+.pain:hover{border-color:var(--g);box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.pain i{font-size:22px;color:var(--g)}.pain h3{font-size:20px;margin:10px 0 6px}.pain p{color:var(--mut);margin:0 0 10px;font-size:15px}
+.pain span{color:var(--gd);font-weight:600;font-size:14px}
+@media(max-width:860px){.fsteps,.pains{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -109,6 +124,27 @@ html{scroll-padding-top:80px}.mnav{display:none}
 <div><b>HP Indigo</b><small>25K digital + Heidelberg XL 105</small></div>
 </div></div>
 
+
+<section class="finder" id="finder"><div class="wrap">
+<h2>Find Your Sticker in 3 Steps</h2><p class="sub">Pick what you need and we pre-fill your quote request. Not sure? Skip it and ask us.</p>
+<div class="fsteps">
+<div class="fstep"><b><em>1</em>Sticker type</b><div class="opts" data-k="product"><button>Die Cut Stickers</button><button>Kiss Cut Stickers</button><button>Sticker Sheets</button><button>Roll Labels</button><button>Holographic Stickers</button><button>Clear Stickers</button></div></div>
+<div class="fstep"><b><em>2</em>Material</b><div class="opts" data-k="mat"><button>White vinyl</button><button>Clear BOPP</button><button>White BOPP</button><button>Holographic</button><button>Kraft paper</button><button>Not sure</button></div></div>
+<div class="fstep"><b><em>3</em>Shape</b><div class="opts" data-k="shape"><button>Circle</button><button>Square</button><button>Rectangle</button><button>Oval</button><button>Custom die-cut</button></div></div>
+</div>
+<div class="fgo"><a class="btn" href="#quote" id="fgo">Continue to Quote</a><small>Free samples · Free cut-line proof · No MOQ on standard vinyl</small></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><div class="eyebrow">Problems We Solve</div><h2>Had a Bad Sticker Order Before?</h2><p>These are the problems buyers bring to us most. Each guide explains the cause and how we prevent it.</p></div>
+<div class="pains">
+<a class="pain" href="guides/why-stickers-peel-fade-or-get-damaged.html"><i class="fas fa-tint-slash"></i><h3>Stickers peel, fade or smudge</h3><p>Wrong material or adhesive for the surface, water or sunlight.</p><span>Read the fix →</span></a>
+<a class="pain" href="guides/why-printed-colors-dont-match-screen.html"><i class="fas fa-palette"></i><h3>Colors don't match my design</h3><p>Screen RGB vs. print CMYK, brand colors and proofs explained.</p><span>Read the fix →</span></a>
+<a class="pain" href="guides/how-to-prepare-sticker-artwork-files.html"><i class="fas fa-file-image"></i><h3>Blurry print or wrong cut line</h3><p>How to set up resolution, bleed and cut lines before you send files.</p><span>Read the fix →</span></a>
+<a class="pain" href="guides/what-affects-custom-sticker-prices.html"><i class="fas fa-calculator"></i><h3>Quotes are hard to compare</h3><p>What really drives sticker price, and how to lower unit cost.</p><span>Read the guide →</span></a>
+<a class="pain" href="guides/labels-for-frozen-wet-and-oily-products.html"><i class="fas fa-snowflake"></i><h3>Labels fall off in the fridge</h3><p>Choosing film and adhesive for frozen, wet and oily packaging.</p><span>Read the fix →</span></a>
+<a class="pain" href="guides/how-to-order-custom-stickers-from-a-factory.html"><i class="fas fa-shield-alt"></i><h3>Worried about ordering overseas</h3><p>Samples, proofs, lead time and shipping, step by step.</p><span>Read the guide →</span></a>
+</div></div></section>
 
 <section id="shapes" class="alt"><div class="wrap">
 <div class="head"><div class="eyebrow">Shop by Shape</div><h2>Any Shape, Any Size</h2><p>Pick a standard shape or send your artwork and we cut to the outline of your design.</p></div>
@@ -233,10 +269,10 @@ html{scroll-padding-top:80px}.mnav{display:none}
 <!-- GUIDES:START -->
 <a class="guide" href="/guides/best-sticker-material-guide.html"><small>Materials &amp; Finishes</small><h3>Which Sticker Material Should You Choose? Vinyl, BOPP, PET, Kraft</h3><span>Read guide →</span></a>
 <a class="guide" href="/guides/how-to-order-custom-stickers-from-a-factory.html"><small>Ordering &amp; Pricing</small><h3>How to Order Custom Stickers From a China Factory</h3><span>Read guide →</span></a>
-<a class="guide" href="/blog/article-001.html"><small>Formats &amp; Shapes</small><h3>Roll Labels vs. Sheet Labels: Which Format Saves You Money?</h3><span>Read guide →</span></a>
-<a class="guide" href="/blog/article-002.html"><small>Labeling Machinery</small><h3>How to Solve Bubble Issues in Automatic Labeling</h3><span>Read guide →</span></a>
-<a class="guide" href="/blog/article-003.html"><small>Materials &amp; Finishes</small><h3>BOPP vs. Paper Labels: The Ultimate Material Guide</h3><span>Read guide →</span></a>
-<a class="guide" href="/blog/article-004.html"><small>Formats &amp; Shapes</small><h3>Die Cut vs. Kiss Cut Stickers: What&#x27;s the Difference?</h3><span>Read guide →</span></a>
+<a class="guide" href="/guides/how-to-prepare-sticker-artwork-files.html"><small>Ordering &amp; Pricing</small><h3>How to Prepare Sticker Artwork Files (Bleed, Cut Line, DPI)</h3><span>Read guide →</span></a>
+<a class="guide" href="/guides/labels-for-frozen-wet-and-oily-products.html"><small>By Application</small><h3>Labels for Frozen, Wet and Oily Products That Stay On</h3><span>Read guide →</span></a>
+<a class="guide" href="/guides/what-affects-custom-sticker-prices.html"><small>Ordering &amp; Pricing</small><h3>What Affects Custom Sticker Prices? 7 Cost Factors</h3><span>Read guide →</span></a>
+<a class="guide" href="/guides/why-printed-colors-dont-match-screen.html"><small>Printing Technology</small><h3>Why Printed Sticker Colors Don&#x27;t Match Your Screen</h3><span>Read guide →</span></a>
 <!-- GUIDES:END -->
 </div>
 <p style="text-align:center;margin-top:26px"><a class="btn ghost" href="guides/">View All Guides</a></p>
@@ -300,5 +336,10 @@ html{scroll-padding-top:80px}.mnav{display:none}
 <div class="copy">&copy; 2026 Caihe Tech. All Rights Reserved.</div>
 </div></footer>
 <a class="wa" href="https://wa.me/8619120719547" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<script>
+(function(){var pick={};document.querySelectorAll('.finder .opts').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');pick[g.dataset.k]=b.textContent;});});
+document.getElementById('fgo').addEventListener('click',function(){var sel=document.getElementById('type');if(pick.product&&sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===pick.product)sel.selectedIndex=i;}}
+var sz=document.getElementById('size');var parts=[pick.mat,pick.shape].filter(Boolean);if(sz&&parts.length)sz.value=parts.join(', ')+(sz.value?', '+sz.value:'');});})();
+</script>
 </body>
 </html>
