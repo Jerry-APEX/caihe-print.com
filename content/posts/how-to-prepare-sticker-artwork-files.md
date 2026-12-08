@@ -33,7 +33,7 @@ Most "the print is blurry" or "the cut is in the wrong place" problems start wit
 
 ## Die cut or kiss cut?
 
-Die cut stickers are cut through the backing to the shape of your design; kiss cut stickers are cut only through the sticker, leaving a larger backing. Learn more in [die cut vs. kiss cut stickers](/blog/article-004.html).
+Die cut stickers are cut through the backing to the shape of your design; kiss cut stickers are cut only through the sticker, leaving a larger backing. Learn more in [die cut vs. kiss cut stickers](/guides/die-cut-vs-kiss-cut-stickers.html).
 
 ## What happens after you send files
 

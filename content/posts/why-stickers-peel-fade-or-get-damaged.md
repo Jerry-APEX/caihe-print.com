@@ -40,7 +40,7 @@ Lamination is a clear protective layer over the ink. Gloss or matte lamination p
 
 ## 4. Application mistakes
 
-Even a good sticker fails if the surface is dusty, oily or wet when applied. Clean the surface first, apply at room temperature, and press from the center to the edges to push out air. For bubbles on automatic lines, read [how to solve bubble issues in automatic labeling](/blog/article-002.html).
+Even a good sticker fails if the surface is dusty, oily or wet when applied. Clean the surface first, apply at room temperature, and press from the center to the edges to push out air. For bubbles on automatic lines, read [how to solve bubble issues in automatic labeling](/guides/solve-bubbles-in-automatic-labeling.html).
 
 ## How we prevent it at Caihe Tech
 

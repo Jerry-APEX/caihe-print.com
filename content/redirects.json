@@ -1,0 +1,14 @@
+{
+  "/blog/": "/guides/",
+  "/blog.html": "/guides/",
+  "/blog/article-001.html": "/guides/roll-labels-vs-sheet-labels.html",
+  "/blog/article-002.html": "/guides/solve-bubbles-in-automatic-labeling.html",
+  "/blog/article-003.html": "/guides/bopp-vs-paper-labels.html",
+  "/blog/article-004.html": "/guides/die-cut-vs-kiss-cut-stickers.html",
+  "/blog/article-005.html": "/guides/digital-printing-vs-flexo-labels.html",
+  "/blog/article-006.html": "/guides/how-to-choose-a-labeling-machine.html",
+  "/blog/article-007.html": "/guides/fsc-paper-and-soy-ink-sustainable-labels.html",
+  "/blog/article-008.html": "/guides/variable-data-printing-qr-codes.html",
+  "/blog/article-009.html": "/guides/screen-printing-vs-flexo-labels.html",
+  "/blog/article-0010.html": "/guides/why-stickers-peel-fade-or-get-damaged.html"
+}

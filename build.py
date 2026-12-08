@@ -272,6 +272,31 @@ def rss(posts):
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Caihe Tech Sticker &amp; Label Guides</title>'
             f'<link>{BASE}/guides/</link><description>Guides from a sticker and label factory</description>\n{items}</channel></rss>\n')
 
+def redirect_page(target):
+    """Static HTML redirect kept in place so old URLs never 404."""
+    url = target if target.startswith("http") else BASE + target
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Moved | Caihe Tech</title>
+<link rel="canonical" href="{url}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace("{url}" + location.hash);</script>
+</head><body><p>This page has moved to <a href="{url}">{url}</a>.</p></body></html>
+"""
+
+def write_redirects():
+    table = json.loads((CONTENT / "redirects.json").read_text(encoding="utf-8"))
+    n = 0
+    for src, dst in table.items():
+        p = ROOT / src.lstrip("/")
+        if src.endswith("/"):
+            p = ROOT / src.strip("/") / "index.html"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(redirect_page(dst), encoding="utf-8")
+        n += 1
+    return n
+
 def refresh_home(posts):
     idx = ROOT / "index.html"; s = idx.read_text(encoding="utf-8")
     a, b = "<!-- GUIDES:START -->", "<!-- GUIDES:END -->"
@@ -292,17 +317,18 @@ def main():
     new.sort(key=lambda p: (p["updated"], p["date"]), reverse=True)
     for p in new:
         (OUT / f"{p['slug']}.html").write_text(render_post(p, new), encoding="utf-8")
-    legacy = json.loads((CONTENT / "legacy.json").read_text(encoding="utf-8"))
-    for l in legacy: l.update(source="legacy", updated=l["date"])
-    allp = new + legacy
+    # Legacy /blog/ articles are migrated to /guides/; old URLs are kept as redirects
+    # (content/redirects.json) so no ranking signal or inbound link is lost.
+    allp = new
     (OUT / "index.html").write_text(render_hub(allp), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(allp), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots(), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms(allp), encoding="utf-8")
     (ROOT / "feed.xml").write_text(rss(new), encoding="utf-8")
     refresh_home(allp)
+    nr = write_redirects()
     import tracking; tracking.main()
-    print(f"[ok] {len(new)} new guides + {len(legacy)} legacy articles -> guides/, sitemap.xml, robots.txt, llms.txt, feed.xml")
+    print(f"[ok] {len(new)} guides -> guides/, sitemap.xml, robots.txt, llms.txt, feed.xml; {nr} redirects")
     for p in new: print(f"     {p['updated']}  {p['url']}  ({p['words']} words, {len(p['faq'])} FAQ)")
 
 if __name__ == "__main__":

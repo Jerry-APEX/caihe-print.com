@@ -34,7 +34,7 @@ A color that looks electric on your phone may simply be outside what CMYK ink ca
 
 We print on an HP Indigo 25K digital press, a Heidelberg XL 105 offset press and 10+ flexo lines. Before printing we send a free proof, and [free samples](/#quote) let you check real color on the real material; you only pay shipping.
 
-Read more: [5 reasons why HP Indigo digital printing is better for your brand](/blog/article-005.html).
+Read more: [5 reasons why HP Indigo digital printing is better for your brand](/guides/digital-printing-vs-flexo-labels.html).
 
 ## FAQ
 

@@ -28,7 +28,7 @@ Frozen food, cold drinks, sauces, cosmetics and bath products are some of the ha
 
 ## For automatic labeling lines
 
-If you label on a machine, order roll labels wound to fit your labeler. See [roll labels vs. sheet labels](/blog/article-001.html) and [BOPP vs. paper labels](/blog/article-003.html).
+If you label on a machine, order roll labels wound to fit your labeler. See [roll labels vs. sheet labels](/guides/roll-labels-vs-sheet-labels.html) and [BOPP vs. paper labels](/guides/bopp-vs-paper-labels.html).
 
 ## Test before you order in bulk
 
