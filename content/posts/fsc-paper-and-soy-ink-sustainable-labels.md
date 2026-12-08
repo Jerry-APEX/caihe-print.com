@@ -5,6 +5,7 @@ description: How to make labels and packaging manuals more sustainable: FSC cert
 category: sustainability
 date: 2025-12-19
 updated: 2026-12-07
+chart: /images/info-sustainable-labels.webp
 keywords: fsc paper labels, soy ink printing, sustainable labels, kraft paper labels, wash off adhesive, eco packaging
 image: /images/cert-fsc.webp
 summary: Going greener usually means three changes: FSC certified paper so the fibre has a chain of custody, soy-based ink instead of petroleum ink, and avoiding mixed materials so the pack can be recycled. Wash-off adhesive helps labels separate from bottles during recycling.

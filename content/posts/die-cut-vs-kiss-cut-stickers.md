@@ -5,6 +5,7 @@ description: Die cut stickers follow the shape of your artwork; kiss cut sticker
 category: formats
 date: 2025-12-19
 updated: 2026-12-07
+chart: /images/info-die-cut-vs-kiss-cut.webp
 keywords: die cut vs kiss cut, die cut stickers, kiss cut stickers, custom sticker format, sticker backing
 image: /images/sticker-format-die-cut.webp
 summary: Die cut stickers are cut through the vinyl and the backing, so the sticker matches your artwork shape and looks premium. Kiss cut stickers are cut only through the vinyl and stay on a larger square backing, which protects the edges and peels faster. Choose die cut for handouts and retail, kiss cut for bulk stacks and packaging lines.

@@ -6,6 +6,7 @@ category: ordering
 date: 2026-12-07
 keywords: sticker artwork guidelines, sticker bleed, cut line file, sticker file format, 300 dpi sticker
 image: /images/die-cutter-digital-cutting.webp
+chart: /images/info-artwork-checklist.webp
 summary: Send vector files (AI, PDF or EPS) where possible, or a 300 dpi PNG at actual size. Add bleed around the design, keep text and logos inside a safe area away from the edge, put the cut line on its own layer, convert text to outlines and use CMYK. Always approve the cut-line proof before printing.
 ---
 

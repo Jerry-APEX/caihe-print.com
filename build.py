@@ -118,6 +118,18 @@ aside.side h4{margin:0 0 10px;font-size:17px}aside.side a{display:block;padding:
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;transition:.2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.07)}.card small{color:var(--g);font-weight:700;text-transform:uppercase;font-size:12px}
 .card h3{font-size:18px;margin:6px 0}.card p{color:var(--mut);font-size:14px;margin:0}
+.card.has-thumb{padding:0;overflow:hidden}.card .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;
+  border-bottom:1px solid var(--line);background:var(--bg);transition:.25s}.card.has-thumb:hover .thumb{transform:scale(1.015)}
+.card .card-t{padding:18px 20px 20px}
+.chart{margin:26px 0 6px}.chart img{width:100%;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 8px 24px rgba(31,42,46,.07)}
+.chart figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:9px}
+.chart img.zoomable{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,22,25,.92);display:none;align-items:center;justify-content:center;
+  z-index:200;padding:24px;cursor:zoom-out}#lb.on{display:flex}
+#lb img{max-width:min(1500px,96vw);max-height:94vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lb button{position:absolute;top:18px;right:24px;background:none;border:0;color:#fff;font-size:40px;
+  line-height:1;cursor:pointer;opacity:.8}#lb button:hover{opacity:1}
 .hub-hero{background:linear-gradient(120deg,#f0faf7,#fff 60%);padding:56px 0 36px}.hub-hero h1{font-size:46px;margin:.2em 0}.hub-hero p{color:var(--mut);max-width:680px;font-size:17px}
 .cats{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.cats button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px}
 .cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:70px}
@@ -168,8 +180,11 @@ ORG = {"@type": "Organization", "name": SITE["name"], "legalName": SITE["legal_n
        "address": {"@type": "PostalAddress", "addressLocality": SITE["city"], "addressCountry": SITE["country"]}}
 
 def card(p):
-    return (f'<a class="card" href="{p["url"]}" data-cat="{p["category"]}"><small>{e(SITE["categories"][p["category"]])}</small>'
-            f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p></a>')
+    thumb = (f'<img class="thumb" src="{p["chart"]}" alt="{e(p["title"])}" loading="lazy">'
+             if p.get("chart") else "")
+    return (f'<a class="card{(" has-thumb" if p.get("chart") else "")}" href="{p["url"]}" data-cat="{p["category"]}">'
+            f'{thumb}<div class="card-t"><small>{e(SITE["categories"][p["category"]])}</small>'
+            f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p></div></a>')
 
 def render_post(p, posts):
     canon = BASE + p["url"]; img = p.get("image") or SITE["default_image"]
@@ -188,14 +203,19 @@ def render_post(p, posts):
     same = [x for x in posts if x is not p and x["category"] == p["category"]]
     rel = (same + [x for x in posts if x is not p and x not in same])[:3]
     toc = "".join(f'<a href="#{h}">{e(t)}</a>' for h, t in p["toc"])
-    hero = f'<img src="{img}" alt="{e(p["title"])}" style="border-radius:12px;margin:22px 0">' if p.get("image") else ""
+    hero = (f'<img src="{img}" alt="{e(p["title"])}" style="border-radius:12px;margin:22px 0">'
+            if p.get("image") and not p.get("chart") else "")
+    chart = (f'<figure class="chart"><img src="{p["chart"]}" alt="Summary graphic: {e(p["title"])}" '
+             f'class="zoomable" loading="lazy">'
+             f'<figcaption>Click to enlarge &middot; free to share with your team</figcaption></figure>'
+             if p.get("chart") else "")
     return head(f'{p["title"]} | Caihe Tech', p["description"], canon, img, schemas) + f"""
 <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / {e(SITE['categories'][p['category']])}</div>
 <div class="post"><article>
 <div class="meta"><b>{e(SITE['categories'][p['category']])}</b><span><i class="far fa-calendar"></i> Updated <time datetime="{p['updated']}">{p['updated']}</time></span><span><i class="far fa-clock"></i> {max(1, p['words']//220)} min read</span></div>
 <h1>{e(p['title'])}</h1>
 <div class="answer"><b>Quick answer</b>{inline(p['summary'])}</div>
-{hero}<div class="body">
+{chart}{hero}<div class="body">
 {p['html']}
 </div>
 <div class="author"><i class="fas fa-user-gear"></i><div><b>{e(SITE['author'])}</b><br>Written by the team that prints and ships these labels in our Dongguan factory. Published {p['date']}.</div></div>
@@ -205,7 +225,14 @@ def render_post(p, posts):
 <div class="cta"><h4>Need a quote?</h4><p>Free samples (you only pay shipping), free cut-line proof, bulk in about 7 days.</p><a class="btn" href="/#quote">Get a Free Quote</a></div>
 </aside></div>
 <h2>Related guides</h2><div class="related" style="margin-bottom:60px">{''.join(card(x) for x in rel)}</div></div>
-""" + foot()
+""" + (LIGHTBOX if p.get("chart") else "") + foot()
+
+LIGHTBOX = """<div id="lb" aria-hidden="true"><img alt=""><button aria-label="Close">&times;</button></div>
+<script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('img.zoomable').forEach(function(t){t.addEventListener('click',function(){
+im.src=t.currentSrc||t.src;lb.classList.add('on');lb.setAttribute('aria-hidden','false');});});
+function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');}
+lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>"""
 
 def render_hub(posts):
     canon = BASE + "/guides/"

@@ -6,6 +6,7 @@ category: ordering
 date: 2026-12-07
 keywords: order custom stickers, sticker factory china, custom sticker manufacturer, sticker samples, sticker lead time
 image: /images/factory-overview.webp
+chart: /images/info-order-steps.webp
 summary: Send your size, quantity and material, then vector artwork (AI, PDF or EPS). The factory sends a free cut-line proof; samples are free (you pay shipping) and take 4-5 days. Bulk production takes about 7 days, then DHL, FedEx or UPS delivers in as fast as 2-3 days.
 ---
 

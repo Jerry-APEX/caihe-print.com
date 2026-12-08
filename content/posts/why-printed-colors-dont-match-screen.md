@@ -6,6 +6,7 @@ category: printing
 date: 2026-12-07
 keywords: sticker color not matching, rgb vs cmyk stickers, pantone stickers, brand color printing, color proof
 image: /images/stickers-hero-main.webp
+chart: /images/info-screen-vs-print-color.webp
 summary: Screens show color with light (RGB), while printers use ink (CMYK), so bright screen colors, especially neon greens, blues and oranges, often print duller. To get accurate color, design in CMYK, give Pantone codes for brand colors, remember that clear, kraft and holographic materials change how ink looks, and approve a physical sample before the bulk run.
 ---
 

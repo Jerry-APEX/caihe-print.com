@@ -5,6 +5,7 @@ description: Why HP Indigo digital printing suits custom labels: no plate fees, 
 category: printing
 date: 2025-12-19
 updated: 2026-12-07
+chart: /images/info-digital-vs-flexo.webp
 keywords: hp indigo labels, digital label printing, flexo vs digital, no plate fee labels, variable data labels
 image: /images/machine-hp-indigo.webp
 summary: Digital printing has no plate fees, so short runs and artwork changes cost less. It matches Pantone colors closely, supports unique data on every label, and starts printing minutes after artwork approval. Flexo still wins on very long runs of the same design.

@@ -5,6 +5,7 @@ description: Real lead times for custom stickers and labels: proof time, print t
 category: ordering
 date: 2026-12-07
 updated: 2026-12-07
+chart: /images/info-lead-time.webp
 keywords: custom sticker lead time, sticker production time, label printing turnaround, shipping time from China, sticker order timeline
 image: /images/hero-banner-print.webp
 summary: Production is usually 5-7 working days after proof approval for bulk orders, and 4-5 days for samples. Express shipping adds 2-3 days, air freight 7-9 days and sea freight 25-35 days. Approve artwork within 24 hours and the whole order usually lands in about two weeks.

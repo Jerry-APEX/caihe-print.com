@@ -6,6 +6,7 @@ category: materials
 date: 2026-12-07
 keywords: sticker material, vinyl vs bopp, waterproof sticker material, label material guide, clear bopp labels
 image: /images/material-white-bopp.webp
+chart: /images/info-materials.webp
 summary: Choose by where the label goes. Vinyl with UV lamination suits die-cut and outdoor stickers; white or clear BOPP suits bottles and jars because it resists water and oil; holographic stands out for branding; silver PET suits equipment; kraft suits eco brands; tamper evident film shows if a package was opened.
 ---
 

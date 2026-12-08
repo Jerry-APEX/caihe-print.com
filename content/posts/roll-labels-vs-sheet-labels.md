@@ -5,6 +5,7 @@ description: Roll labels or sheet labels? Compare unit cost at 500 and 5,000 pcs
 category: formats
 date: 2025-12-19
 updated: 2026-12-07
+chart: /images/info-roll-vs-sheet.webp
 keywords: roll labels vs sheet labels, roll labels, sheet labels, label format, automatic labeling
 image: /images/blog-hero-roll-vs-sheet-labels.webp
 summary: Sheet labels suit very small runs and handouts under about 100 pcs. Roll labels cost less per unit at volume, peel faster and are the only format an automatic labeling machine can run. If you apply more than about 50 labels a day, rolls save more time than they cost.
