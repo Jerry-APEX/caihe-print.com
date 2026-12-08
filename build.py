@@ -329,8 +329,13 @@ def refresh_home(posts):
     a, b = "<!-- GUIDES:START -->", "<!-- GUIDES:END -->"
     if a not in s:
         print("[warn] index.html has no GUIDES markers; homepage not refreshed"); return
-    cards = "".join(f'<a class="guide" href="{p["url"]}"><small>{e(SITE["categories"][p["category"]])}</small><h3>{e(p["title"])}</h3><span>Read guide →</span></a>\n'
-                    for p in posts[:SITE["home_guides_count"]])
+    def g(x):
+        th = (f'<img class="gthumb" src="{x["chart"]}" alt="{e(x["title"])}" loading="lazy">'
+              if x.get("chart") else "")
+        return (f'<a class="guide{(" has-thumb" if x.get("chart") else "")}" href="{x["url"]}">{th}'
+                f'<div class="guide-t"><small>{e(SITE["categories"][x["category"]])}</small>'
+                f'<h3>{e(x["title"])}</h3><span>Read guide →</span></div></a>\n')
+    cards = "".join(g(p) for p in posts[:SITE["home_guides_count"]])
     s = re.sub(re.escape(a) + ".*?" + re.escape(b), a + "\n" + cards + b, s, flags=re.S)
     idx.write_text(s, encoding="utf-8")
 
