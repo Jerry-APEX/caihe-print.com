@@ -431,6 +431,48 @@ spec("screen-vs-flexo", 1240, 720, kicker="Printing technology",
      sub="Flexo wins on speed and cost. Screen wins whenever the label has to be felt, be opaque, or survive abuse.",
      body=screen_body())
 
+# 18 --------------------------------------------------------- compare quotes
+def quotes_body():
+    rows = [("Material", "Exact film or paper name, e.g. white BOPP vs. white vinyl", "Different films can differ a lot in cost"),
+            ("Size &amp; shape", "Finished size in mm and the cut type", "Bigger or complex shapes use more stock"),
+            ("Quantity", "Price per piece at each tier you asked for", "Setup cost is spread over the run"),
+            ("Finish", "Lamination, foil, spot UV or none", "Each finish adds a machine pass"),
+            ("Format", "Sheets, single die-cut or rolls (core, direction)", "Rolls for machines need extra spec"),
+            ("Proof &amp; samples", "Is a proof included? Who pays samples?", "Hidden extras show up later"),
+            ("Shipping", "Price to your door, not just ex-works", "Freight can change the total")]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Line item</th><th>Ask the supplier to state</th><th>Why it moves the price</th></tr></thead>
+<tbody>{tr}</tbody></table>
+<div class="chips" style="margin-top:18px">
+<div class="chip" style="flex:1"><b>Same spec first</b><i>Send every supplier one identical spec sheet.</i></div>
+<div class="chip" style="flex:1"><b>Compare landed cost</b><i>Unit price + setup + samples + freight.</i></div>
+<div class="chip" style="flex:1"><b>Cheapest is a question</b><i>Ask what was left out before you choose it.</i></div></div>'''
+
+spec("compare-quotes", 1240, 760, kicker="Ordering &amp; pricing",
+     title="How to compare<br>sticker quotes fairly",
+     sub="Most quotes look different because they price different stickers. Line them up item by item before you compare the total.",
+     body=quotes_body())
+
+# 19 --------------------------------------------------------- order overseas safely
+def overseas_body():
+    rows = [("Wrong material arrives", "Name the exact film and finish in writing", "Ask for samples on your real product"),
+            ("Colour or cut is off", "Approve a cut-line proof before printing", "Keep the approved proof as the reference"),
+            ("Date slips", "Get the production date on the invoice", "Book shipping when you approve the proof"),
+            ("Supplier is not a factory", "Ask for factory photos and certificates", "Video call from the production floor"),
+            ("Payment risk", "Start with samples or a small first order", "Use a payment method with records")]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Risk</th><th>Prevent it</th><th>Check it</th></tr></thead><tbody>{tr}</tbody></table>
+<div class="two" style="margin-top:20px">
+<div class="panel win"><span class="tag">Green flags</span><h3>Signs of a real factory</h3>
+<ul><li>Free proof before printing</li><li>Samples offered before bulk</li><li>Clear dates in writing</li></ul></div>
+<div class="panel"><span class="tag">Red flags</span><h3>Slow down if you see</h3>
+<ul><li>No proof, &ldquo;just trust us&rdquo;</li><li>Vague material names</li><li>Full payment before any sample</li></ul></div></div>'''
+
+spec("order-overseas", 1240, 800, kicker="Ordering &amp; pricing",
+     title="Ordering stickers from overseas<br>without getting burned",
+     sub="Five risks cause almost every bad overseas order. Each one has a simple step that prevents it.",
+     body=overseas_body())
+
 # ---------------------------------------------------------------- render
 def render(s):
     html = TMP / f"{s['key']}.html"
