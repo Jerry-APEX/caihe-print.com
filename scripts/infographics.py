@@ -473,6 +473,91 @@ spec("order-overseas", 1240, 800, kicker="Ordering &amp; pricing",
      sub="Five risks cause almost every bad overseas order. Each one has a simple step that prevents it.",
      body=overseas_body())
 
+# 20 --------------------------------------------------------- common sizes
+def sizes_body():
+    rows = [("25 &times; 25 mm", "Seals, tiny logos, thank-you stickers", "Keep text above 6 pt"),
+            ("40 &times; 40 mm", "QR codes, social handles", "Leave a 2 mm quiet zone"),
+            ("50 &times; 50 mm", "Product seals, brand marks", "Needs a simple shape"),
+            ("60 &times; 40 mm", "Small bottles, jars, tins", "Two lines of text maximum"),
+            ("70 &times; 50 mm", "Cosmetic bottles, sauces, candles", "The workhorse label size"),
+            ("90 &times; 55 mm", "Address and shipping labels", "Room for barcode and address"),
+            ("100 &times; 100 mm", "Boxes, mailers, pouches", "Good for a short ingredient list"),
+            ("A4 / A5 sheet", "Multi-design sheets, handouts", "One sheet, many designs")]
+    tr = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Common size</th><th>Usually used for</th><th>Watch out for</th></tr></thead>
+<tbody>{tr}</tbody></table>
+<div class="chips" style="margin-top:18px">
+<div class="chip" style="flex:1"><b>Measure the surface</b><i>Leave 3&ndash;5 mm of margin on every side.</i></div>
+<div class="chip" style="flex:1"><b>Match the curve</b><i>On small bottles the label wraps, so keep art centred.</i></div>
+<div class="chip" style="flex:1"><b>Round up to a standard die</b><i>A stock size avoids a new cutting die.</i></div></div>'''
+
+spec("common-sizes", 1240, 800, kicker="Formats &amp; shapes",
+     title="Common sticker and<br>label sizes explained",
+     sub="Most orders fit one of eight sizes. Start from the surface you are labelling, not from a number in a template.",
+     body=sizes_body())
+
+# 21 --------------------------------------------------------- label test before bulk
+def test_body():
+    rows = [("Cold test", "24 hours in a freezer, then straight into use", "No lifting at the edges"),
+            ("Water test", "Submerge for 24 hours, then rub the surface", "Print stays sharp, film stays down"),
+            ("Oil test", "Wipe with cooking oil, leave for an hour", "No bleed, no curling"),
+            ("Abrasion test", "Rub 20 times with a thumb or cloth", "No scuffing through the print"),
+            ("Time test", "Leave on the real product for one week", "No shrinkage or yellowing")]
+    tr = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Test</th><th>How to run it</th><th>Pass looks like</th></tr></thead><tbody>{tr}</tbody></table>
+<div class="two" style="margin-top:20px">
+<div class="panel win"><span class="tag">Do this</span><h3>Test on your own product</h3>
+<ul><li>Use the real bottle, jar or box</li><li>Clean the surface as you normally would</li><li>Test at the temperature you store at</li></ul></div>
+<div class="panel"><span class="tag">Not this</span><h3>Judging from a flat sample</h3>
+<ul><li>A sample on a desk proves nothing</li><li>A photo cannot show edge lift</li><li>One hour is not a week</li></ul></div></div>'''
+
+spec("label-test", 1240, 780, kicker="Troubleshooting",
+     title="Test a label before<br>you order in bulk",
+     sub="Five tests, one week, and a real product. This is the cheapest insurance in a label order.",
+     body=test_body())
+
+# 22 --------------------------------------------------------- hand application
+def apply_body():
+    steps = [("1", "Start clean", "Wipe the surface and let it dry. Dust and oil are the main cause of bubbles."),
+             ("2", "Peel a corner only", "Bend the backing away from the sticker instead of lifting the whole sticker."),
+             ("3", "Place the top edge first", "Anchor the top edge, then let the rest fall into place."),
+             ("4", "Squeeze outwards", "Push from the centre to the edges with a thumb or a felt edge."),
+             ("5", "Work in small sections", "On large labels, apply 30 mm at a time and smooth as you go.")]
+    body = ""
+    for n, t, p in steps:
+        body += f'<div class="step"><b>{n}. {t}</b><p>{p}</p></div>'
+    return f'''<div class="two" style="align-items:start"><div class="tl">{body}</div>
+<div class="panel win"><span class="tag">Fix a bubble you already have</span>
+<h3 style="font-size:24px;line-height:1.2;margin-bottom:10px">Small bubble</h3>
+<p style="font-size:17px;line-height:1.6">Press it towards the nearest edge with a thumb. Most small bubbles flatten within a day.</p>
+<h3 style="font-size:24px;line-height:1.2;margin:16px 0 10px">Large bubble</h3>
+<p style="font-size:17px;line-height:1.6">Prick the edge with a pin, press flat, and smooth outwards. Never lift a whole label to reapply it.</p></div></div>'''
+
+spec("hand-application", 1240, 740, kicker="Troubleshooting",
+     title="How to apply stickers<br>by hand without bubbles",
+     sub="Bubbles are almost always trapped air from a rushed peel, not a problem with the sticker itself.",
+     body=apply_body())
+
+# 23 --------------------------------------------------------- cosmetics packaging
+def cosmetic_body():
+    rows = [("Clear BOPP", "No-label look on glass and PET", "Needs white ink under the artwork"),
+            ("White BOPP", "Opaque front label on coloured bottles", "Cheapest strong option"),
+            ("Textured / matte", "Premium skincare feel", "Slightly lower scuff resistance"),
+            ("Foil or holographic", "Accent labels on gift sets", "Best with bold simple shapes")]
+    tr = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Material</th><th>Why cosmetics brands choose it</th><th>Trade-off</th></tr></thead>
+<tbody>{tr}</tbody></table>
+<div class="chips" style="margin-top:18px">
+<div class="chip" style="flex:1"><b>Small bottles</b><i>50&ndash;70 mm wide labels carry a brand and two lines.</i></div>
+<div class="chip" style="flex:1"><b>Shower and bath</b><i>Oily surfaces need a film label, not paper.</i></div>
+<div class="chip" style="flex:1"><b>Ingredient text</b><i>Small type prints cleanly on white film.</i></div>
+<div class="chip" style="flex:1"><b>Samples and sets</b><i>Foil accents lift a small sachet or jar.</i></div></div>'''
+
+spec("cosmetics-labels", 1240, 720, kicker="By application",
+     title="Labels for cosmetics<br>and skincare packaging",
+     sub="Bathrooms, oily fingers and small bottles. The film decides whether the label still looks new after a month.",
+     body=cosmetic_body())
+
 # ---------------------------------------------------------------- render
 def render(s):
     html = TMP / f"{s['key']}.html"
