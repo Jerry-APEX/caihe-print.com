@@ -7,7 +7,7 @@ date: 2026-12-16
 updated: 2026-12-16
 chart: /images/info-label-test.webp
 keywords: label testing, sticker durability test, label adhesion test, waterproof label test, label quality check
-image: /images/hero-banner-print.webp
+image: /images/qc-lab.webp
 summary: Run five tests on a free sample before committing to a bulk run: 24 hours in a freezer, 24 hours submerged in water, an oil wipe, a 20-rub abrasion test, and a full week on the real product. Each takes minutes and together they catch almost every material, adhesive and lamination problem while it is still cheap to change.
 draft: false
 ---

@@ -5,7 +5,7 @@ description: Labels falling off in the freezer, fridge, shower or on oily jars? 
 category: applications
 date: 2026-12-07
 keywords: freezer labels, waterproof labels, labels for oily containers, condensation labels, bottle labels that stay on
-image: /images/material-clear-bopp.webp
+image: /images/material-silver-pet.webp
 chart: /images/info-frozen-wet-oily.webp
 summary: For frozen, wet or oily products, use a film face stock such as BOPP or vinyl instead of paper, choose an adhesive rated for the application temperature (freezer-grade for frozen food), add lamination when the label is handled, and apply labels to a clean, dry container before it goes cold. Test samples in the real conditions before a bulk order.
 ---

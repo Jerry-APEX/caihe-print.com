@@ -7,7 +7,7 @@ date: 2026-12-16
 updated: 2026-12-16
 chart: /images/info-common-sizes.webp
 keywords: sticker sizes, label sizes, standard sticker dimensions, custom sticker size chart, label size for bottles
-image: /images/hero-banner-print.webp
+image: /images/sticker-format-sheets.webp
 summary: Most orders fit one of eight sizes, from 25 x 25 mm seals to 100 x 100 mm box labels. Measure the flat area of the surface first, subtract 3-5 mm of margin on every side, then pick the nearest standard size so you avoid a new cutting die. On curved bottles keep the artwork centred, because the label wraps away from the edges.
 draft: false
 ---

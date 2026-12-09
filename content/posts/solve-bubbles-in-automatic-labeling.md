@@ -7,7 +7,7 @@ date: 2025-12-19
 updated: 2026-12-07
 chart: /images/info-bubbles-troubleshooting.webp
 keywords: label bubbles, bubble free labeling, peel plate angle, labeling machine troubleshooting, clear label bubbles
-image: /images/blog-hero-solving-bubble-issues.webp
+image: /images/labeling-flat.webp
 summary: Bubbles come from air trapped between label and surface. Fix them by cleaning bottles before the conveyor, setting the peel plate as sharp and close as possible, increasing even roller pressure, and choosing a stiffer BOPP or PET face stock with a PET liner for high speed lines.
 ---
 

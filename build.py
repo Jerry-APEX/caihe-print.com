@@ -118,9 +118,18 @@ aside.side h4{margin:0 0 10px;font-size:17px}aside.side a{display:block;padding:
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;transition:.2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.07)}.card small{color:var(--g);font-weight:700;text-transform:uppercase;font-size:12px}
 .card h3{font-size:18px;margin:6px 0}.card p{color:var(--mut);font-size:14px;margin:0}
-.card.has-thumb{padding:0;overflow:hidden}.card .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center;
-  border-bottom:1px solid var(--line);background:var(--bg);transition:.25s}.card.has-thumb:hover .thumb{transform:scale(1.015)}
-.card .card-t{padding:18px 20px 20px}
+.card.has-thumb{padding:0;overflow:hidden}
+.card .ph{position:relative;display:block;overflow:hidden;background:var(--bg)}
+.card .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;transition:transform .55s ease}
+.card.has-thumb:hover .ph img{transform:scale(1.05)}
+.card .ph-t{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 18px;color:#fff;
+  background:linear-gradient(180deg,rgba(15,22,25,0) 0%,rgba(15,22,25,.72) 42%,rgba(13,19,22,.96) 100%)}
+.card .ph-t small,.card .ph-t h3,.card .ph-t p{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.card .ph-t small{color:#6fe0c4;font-weight:700;text-transform:uppercase;font-size:11.5px;letter-spacing:1.2px}
+.card .ph-t h3{color:#fff;font-size:19px;line-height:1.28;margin:6px 0 0}
+.card .ph-t p{color:#c3ced2;font-size:13.5px;line-height:1.45;margin:7px 0 0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .lead{margin:22px 0 6px}.post .lead img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
 .chart{margin:26px 0 6px}.chart img{width:100%;border:1px solid var(--line);border-radius:12px;
   box-shadow:0 8px 24px rgba(31,42,46,.07)}
 .chart figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:9px}
@@ -179,12 +188,15 @@ ORG = {"@type": "Organization", "name": SITE["name"], "legalName": SITE["legal_n
        "email": SITE["email"], "telephone": SITE["whatsapp"],
        "address": {"@type": "PostalAddress", "addressLocality": SITE["city"], "addressCountry": SITE["country"]}}
 
+def photo(p):
+    """Real product photography for cards and heroes; the infographic is never a thumbnail."""
+    return p.get("photo") or p.get("image") or SITE["default_image"]
+
 def card(p):
-    thumb = (f'<img class="thumb" src="{p["chart"]}" alt="{e(p["title"])}" loading="lazy">'
-             if p.get("chart") else "")
-    return (f'<a class="card{(" has-thumb" if p.get("chart") else "")}" href="{p["url"]}" data-cat="{p["category"]}">'
-            f'{thumb}<div class="card-t"><small>{e(SITE["categories"][p["category"]])}</small>'
-            f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p></div></a>')
+    return (f'<a class="card has-thumb" href="{p["url"]}" data-cat="{p["category"]}">'
+            f'<span class="ph"><img src="{photo(p)}" alt="{e(p["title"])}" loading="lazy">'
+            f'<span class="ph-t"><small>{e(SITE["categories"][p["category"]])}</small>'
+            f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p></span></span></a>')
 
 def render_post(p, posts):
     canon = BASE + p["url"]; img = p.get("image") or SITE["default_image"]
@@ -203,8 +215,8 @@ def render_post(p, posts):
     same = [x for x in posts if x is not p and x["category"] == p["category"]]
     rel = (same + [x for x in posts if x is not p and x not in same])[:3]
     toc = "".join(f'<a href="#{h}">{e(t)}</a>' for h, t in p["toc"])
-    hero = (f'<img src="{img}" alt="{e(p["title"])}" style="border-radius:12px;margin:22px 0">'
-            if p.get("image") and not p.get("chart") else "")
+    hero = (f'<div class="lead"><img src="{photo(p)}" alt="{e(p["title"])}" '
+            f'fetchpriority="high"></div>')
     chart = (f'<figure class="chart"><img src="{p["chart"]}" alt="Summary graphic: {e(p["title"])}" '
              f'class="zoomable" loading="lazy">'
              f'<figcaption>Click to enlarge &middot; free to share with your team</figcaption></figure>'
@@ -215,7 +227,7 @@ def render_post(p, posts):
 <div class="meta"><b>{e(SITE['categories'][p['category']])}</b><span><i class="far fa-calendar"></i> Updated <time datetime="{p['updated']}">{p['updated']}</time></span><span><i class="far fa-clock"></i> {max(1, p['words']//220)} min read</span></div>
 <h1>{e(p['title'])}</h1>
 <div class="answer"><b>Quick answer</b>{inline(p['summary'])}</div>
-{chart}{hero}<div class="body">
+ {hero}{chart}<div class="body">
 {p['html']}
 </div>
 <div class="author"><i class="fas fa-user-gear"></i><div><b>{e(SITE['author'])}</b><br>Written by the team that prints and ships these labels in our Dongguan factory. Published {p['date']}.</div></div>
@@ -330,11 +342,11 @@ def refresh_home(posts):
     if a not in s:
         print("[warn] index.html has no GUIDES markers; homepage not refreshed"); return
     def g(x):
-        th = (f'<img class="gthumb" src="{x["chart"]}" alt="{e(x["title"])}" loading="lazy">'
-              if x.get("chart") else "")
-        return (f'<a class="guide{(" has-thumb" if x.get("chart") else "")}" href="{x["url"]}">{th}'
-                f'<div class="guide-t"><small>{e(SITE["categories"][x["category"]])}</small>'
-                f'<h3>{e(x["title"])}</h3><span>Read guide →</span></div></a>\n')
+        return (f'<a class="guide has-thumb" href="{x["url"]}">'
+                f'<span class="gph"><img class="gthumb" src="{photo(x)}" alt="{e(x["title"])}" loading="lazy">'
+                f'<span class="gph-t"><small>{e(SITE["categories"][x["category"]])}</small>'
+                f'<h3>{e(x["title"])}</h3></span></span>'
+                f'<span class="guide-t"><span>Read guide →</span></span></a>\n')
     cards = "".join(g(p) for p in posts[:SITE["home_guides_count"]])
     s = re.sub(re.escape(a) + ".*?" + re.escape(b), a + "\n" + cards + b, s, flags=re.S)
     idx.write_text(s, encoding="utf-8")

@@ -7,7 +7,7 @@ date: 2026-12-16
 updated: 2026-12-16
 chart: /images/info-cosmetics-labels.webp
 keywords: cosmetics labels, skincare label printing, cosmetic bottle labels, clear BOPP label, waterproof cosmetic labels
-image: /images/hero-banner-print.webp
+image: /images/finish-matte.webp
 summary: Cosmetics labels fail for three reasons - water in the bathroom, oil on fingers, and small bottles that force a narrow label. Clear BOPP gives the no-label look on glass and PET but needs white ink under the artwork; white BOPP is the cheapest strong option; textured matte sells a premium feel; foil works best on gift sets with bold simple shapes.
 draft: false
 ---

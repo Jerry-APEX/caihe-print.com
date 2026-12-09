@@ -7,7 +7,7 @@ date: 2026-12-16
 updated: 2026-12-16
 chart: /images/info-hand-application.webp
 keywords: how to apply stickers, sticker bubbles, apply labels by hand, avoid air bubbles sticker, label application technique
-image: /images/hero-banner-print.webp
+image: /images/finish-clear.webp
 summary: Bubbles are trapped air from peeling the whole backing at once, not a defect in the sticker. Peel a corner only, anchor the top edge first, then press from the centre outwards in small sections. Small bubbles usually flatten within a day; a large one can be pricked at the edge with a pin and pressed flat.
 draft: false
 ---
