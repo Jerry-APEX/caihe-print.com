@@ -1,7 +1,8 @@
 ---
 title: Labels for Frozen, Wet and Oily Products That Stay On
+seo_title: Labels for Frozen, Wet & Oily Products
+description: Labels lifting in the freezer, fridge or on oily jars? How to choose waterproof film, cold-resistant adhesive and lamination.
 slug: labels-for-frozen-wet-and-oily-products
-description: Labels falling off in the freezer, fridge, shower or on oily jars? How to choose waterproof film, freezer-grade adhesive and lamination for food, beverage and cosmetic packaging.
 category: applications
 date: 2026-12-07
 keywords: freezer labels, waterproof labels, labels for oily containers, condensation labels, bottle labels that stay on

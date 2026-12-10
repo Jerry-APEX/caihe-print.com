@@ -1,7 +1,8 @@
 ---
 title: Variable Data Printing: Unique QR Codes & Serial Numbers
+seo_title: Variable Data Labels: QR Codes & Serials
+description: Print a unique QR code, serial or customer name on every label: how variable data printing works, what files to send, where it pays.
 slug: variable-data-printing-qr-codes
-description: Print a unique QR code, serial number or customer name on every label. How variable data printing works, what files you send, and where it is used for traceability.
 category: printing
 date: 2025-12-19
 updated: 2026-12-07

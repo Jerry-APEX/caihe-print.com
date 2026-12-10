@@ -1,7 +1,8 @@
 ---
 title: "Labels for Cosmetics and Skincare Packaging: Which Film to Choose"
+seo_title: Cosmetic Label Film: BOPP, Matte or Foil?
+description: Clear BOPP, white BOPP, textured matte or foil: which label film survives bathrooms, oily fingers and small cosmetic bottles.
 slug: cosmetics-skincare-label-materials
-description: How to choose label film for cosmetics and skincare - clear BOPP, white BOPP, textured matte and foil - and which one survives bathrooms, oily fingers and small bottles.
 category: applications
 date: 2026-12-16
 updated: 2026-12-16

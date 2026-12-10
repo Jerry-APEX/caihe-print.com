@@ -1,7 +1,8 @@
 ---
 title: "Test a Label Before You Order in Bulk: 5 Tests, One Week"
+seo_title: Test a Label Before a Bulk Order: 5 Tests
+description: Five tests for custom labels - cold, water, oil, abrasion and time - run on your own product in a week, before you order 50,000.
 slug: test-a-label-before-bulk-order
-description: Five simple tests for custom labels - cold, water, oil, abrasion and time - run on your own product in one week, so a material problem is caught on a sample instead of 50,000 pieces.
 category: troubleshooting
 date: 2026-12-16
 updated: 2026-12-16

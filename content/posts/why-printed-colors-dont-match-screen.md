@@ -1,7 +1,8 @@
 ---
 title: Why Printed Sticker Colors Don't Match Your Screen
+seo_title: Why Printed Colors Don't Match Your Screen
+description: Stickers look darker or duller than your screen? Why RGB and CMYK differ, how Pantone and material affect color, and how to fix it.
 slug: why-printed-colors-dont-match-screen
-description: Your stickers came out darker or duller than on screen? Learn why RGB and CMYK differ, how Pantone and material affect color, and how to get accurate brand colors.
 category: printing
 date: 2026-12-07
 keywords: sticker color not matching, rgb vs cmyk stickers, pantone stickers, brand color printing, color proof

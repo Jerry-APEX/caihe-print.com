@@ -1,7 +1,8 @@
 ---
 title: FSC Paper & Soy Ink: An Eco-Friendly Label Checklist
+seo_title: FSC Paper & Soy Ink Label Checklist
+description: Make labels more sustainable with FSC certified paper, soy-based ink, kraft stock, wash-off adhesive and fewer mixed materials.
 slug: fsc-paper-and-soy-ink-sustainable-labels
-description: How to make labels and packaging manuals more sustainable: FSC certified paper, soy-based ink, kraft stock, wash-off adhesive and avoiding mixed materials.
 category: sustainability
 date: 2025-12-19
 updated: 2026-12-07

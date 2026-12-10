@@ -1,7 +1,8 @@
 ---
 title: "How Long Does Custom Sticker Production Take? Real Lead Times"
+seo_title: Custom Sticker Lead Times: Real Numbers
+description: Real lead times for custom stickers: proofing, printing, finishing and shipping from China, and how to plan a launch date backwards.
 slug: how-long-does-custom-sticker-production-take
-description: Real lead times for custom stickers and labels: proof time, print time, finishing and shipping from China, and how to plan a launch date backwards from delivery.
 category: ordering
 date: 2026-12-07
 updated: 2026-12-07

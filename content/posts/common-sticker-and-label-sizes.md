@@ -1,7 +1,8 @@
 ---
 title: "Common Sticker and Label Sizes Explained (With a Measuring Method)"
+seo_title: Sticker & Label Sizes: 8 Common Formats
+description: The eight sticker and label sizes most orders fall into, what each is used for, and how to measure a surface so the size you order fits.
 slug: common-sticker-and-label-sizes
-description: The eight sticker and label sizes most orders fall into, what each one is used for, and how to measure the surface you are labelling so the size you order is the size that fits.
 category: formats
 date: 2026-12-16
 updated: 2026-12-16

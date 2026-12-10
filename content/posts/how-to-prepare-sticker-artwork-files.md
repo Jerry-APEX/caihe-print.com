@@ -1,7 +1,8 @@
 ---
 title: How to Prepare Sticker Artwork Files (Bleed, Cut Line, DPI)
+seo_title: Sticker Artwork Files: Bleed, Cut Line, DPI
+description: Avoid blurry prints and wrong cuts: file format, 300 dpi, bleed, safe area, cut lines and white ink for clear stickers.
 slug: how-to-prepare-sticker-artwork-files
-description: Avoid blurry prints and wrong cuts. A simple checklist for sticker artwork - file format, 300 dpi resolution, bleed, safe area, cut lines and white ink for clear stickers.
 category: ordering
 date: 2026-12-07
 keywords: sticker artwork guidelines, sticker bleed, cut line file, sticker file format, 300 dpi sticker

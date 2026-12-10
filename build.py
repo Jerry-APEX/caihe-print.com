@@ -9,6 +9,12 @@ import html, json, re, sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
+try:
+    from thumbs import derive as _derive
+except Exception:  # Pillow missing or script moved: fall back to originals
+    _derive = lambda rel: None
+
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 POSTS = CONTENT / "posts"
@@ -149,6 +155,18 @@ footer h4{color:#fff;margin:0 0 12px}footer a{display:block;margin:5px 0}.copy{b
 
 def e(s): return html.escape(str(s), quote=True)
 
+def clamp(text, limit):
+    """Trim to a whole word at or under `limit`, for meta descriptions."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return cut + "..."
+
+def search_title(p):
+    """Full <title>. seo_title is authored to fit ~60 chars; titles are long by design."""
+    return p.get("seo_title") or f'{p["title"]} | Caihe Tech'
+
 def head(title, desc, canon, img, schemas, extra=""):
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     return f"""<!DOCTYPE html>
@@ -192,9 +210,24 @@ def photo(p):
     """Real product photography for cards and heroes; the infographic is never a thumbnail."""
     return p.get("photo") or p.get("image") or SITE["default_image"]
 
+_DERIVED = {}
+def _variants(rel):
+    """Return (card, hero) derivative paths, falling back to the original."""
+    if rel not in _DERIVED:
+        _DERIVED[rel] = _derive(rel)
+    got = _DERIVED[rel]
+    return got if got else (rel, rel)
+
+def card_photo(p):
+    return _variants(photo(p))[0]
+
+def hero_photo(p):
+    return _variants(photo(p))[1]
+
 def card(p):
     return (f'<a class="card has-thumb" href="{p["url"]}" data-cat="{p["category"]}">'
-            f'<span class="ph"><img src="{photo(p)}" alt="{e(p["title"])}" loading="lazy">'
+            f'<span class="ph"><img src="{card_photo(p)}" alt="{e(p["title"])}" '
+            f'width="720" height="540" loading="lazy" decoding="async">'
             f'<span class="ph-t"><small>{e(SITE["categories"][p["category"]])}</small>'
             f'<h3>{e(p["title"])}</h3><p>{e(p["description"])}</p></span></span></a>')
 
@@ -215,13 +248,13 @@ def render_post(p, posts):
     same = [x for x in posts if x is not p and x["category"] == p["category"]]
     rel = (same + [x for x in posts if x is not p and x not in same])[:3]
     toc = "".join(f'<a href="#{h}">{e(t)}</a>' for h, t in p["toc"])
-    hero = (f'<div class="lead"><img src="{photo(p)}" alt="{e(p["title"])}" '
-            f'fetchpriority="high"></div>')
+    hero = (f'<div class="lead"><img src="{hero_photo(p)}" alt="{e(p["title"])}" '
+            f'width="1280" height="720" fetchpriority="high" decoding="async"></div>')
     chart = (f'<figure class="chart"><img src="{p["chart"]}" alt="Summary graphic: {e(p["title"])}" '
              f'class="zoomable" loading="lazy">'
              f'<figcaption>Click to enlarge &middot; free to share with your team</figcaption></figure>'
              if p.get("chart") else "")
-    return head(f'{p["title"]} | Caihe Tech', p["description"], canon, img, schemas) + f"""
+    return head(search_title(p), clamp(p["description"], 158), canon, img, schemas) + f"""
 <div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / {e(SITE['categories'][p['category']])}</div>
 <div class="post"><article>
 <div class="meta"><b>{e(SITE['categories'][p['category']])}</b><span><i class="far fa-calendar"></i> Updated <time datetime="{p['updated']}">{p['updated']}</time></span><span><i class="far fa-clock"></i> {max(1, p['words']//220)} min read</span></div>
@@ -252,7 +285,7 @@ def render_hub(posts):
                 "publisher": ORG, "hasPart": [{"@type": "Article", "headline": p["title"], "url": BASE + p["url"]} for p in posts[:50]]}]
     used = [c for c in SITE["categories"] if any(p["category"] == c for p in posts)]
     btns = '<button class="on" data-c="all">All</button>' + "".join(f'<button data-c="{c}">{e(SITE["categories"][c])}</button>' for c in used)
-    return head("Sticker & Label Guides: Materials, Formats, Pricing | Caihe Tech",
+    return head("Sticker & Label Guides: Materials & Pricing",
                 "Practical guides from a sticker and label factory: materials, die cut vs kiss cut, roll labels, pricing, artwork and troubleshooting.",
                 canon, SITE["default_image"], schemas) + f"""
 <section class="hub-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / Guides</div>
@@ -343,7 +376,7 @@ def refresh_home(posts):
         print("[warn] index.html has no GUIDES markers; homepage not refreshed"); return
     def g(x):
         return (f'<a class="guide has-thumb" href="{x["url"]}">'
-                f'<span class="gph"><img class="gthumb" src="{photo(x)}" alt="{e(x["title"])}" loading="lazy">'
+                f'<span class="gph"><img class="gthumb" src="{card_photo(x)}" alt="{e(x["title"])}" width="720" height="540" loading="lazy" decoding="async">'
                 f'<span class="gph-t"><small>{e(SITE["categories"][x["category"]])}</small>'
                 f'<h3>{e(x["title"])}</h3></span></span>'
                 f'<span class="guide-t"><span>Read guide →</span></span></a>\n')
@@ -354,6 +387,11 @@ def refresh_home(posts):
 # ---------------------------------------------------------------- main
 def main():
     OUT.mkdir(exist_ok=True)
+    try:
+        from thumbs import main as _thumbs_main
+        _thumbs_main()
+    except Exception as exc:
+        print(f"[warn] thumbnail pass skipped: {exc}")
     new = [p for p in (parse_post(f) for f in sorted(POSTS.glob("*.md"))) if p]
     slugs = [p["slug"] for p in new]
     dup = {s for s in slugs if slugs.count(s) > 1}

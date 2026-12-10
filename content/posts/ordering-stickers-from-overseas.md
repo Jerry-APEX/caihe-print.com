@@ -1,7 +1,8 @@
 ---
 title: "Ordering Stickers From Overseas Without Getting Burned"
+seo_title: Ordering Stickers Overseas: 5 Risks to Avoid
+description: The five risks behind bad overseas sticker orders, and the step that prevents each: material naming, cut proofs, dates, payment.
 slug: ordering-stickers-from-overseas
-description: The five risks that cause bad overseas sticker orders, and the specific step that prevents each one: material naming, cut-line proofs, written dates, factory checks and payment staged against evidence.
 category: ordering
 date: 2026-12-14
 updated: 2026-12-14
