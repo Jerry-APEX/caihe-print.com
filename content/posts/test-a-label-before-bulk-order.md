@@ -33,9 +33,9 @@ Run them in that order. The cold and water tests are the fastest way to find an 
 
 ## Test 1: Cold
 
-Put the labelled product in a freezer for 24 hours, then take it out and use it immediately while it is still cold. What you are testing is the adhesive at low temperature: a standard permanent adhesive gets hard in the cold, and if it is not rated for freezing, the edges lift as soon as the label warms up again.
+Put the labelled product in a freezer for 24 hours, then take it out and use it immediately while it is still cold. What you are testing is the adhesive at low temperature: a standard permanent adhesive gets hard in the cold, and if it is not rated for sub-zero storage, the edges lift as soon as the label warms up again.
 
-A freezer-grade adhesive stays flexible across that range. If the label curls within minutes of coming out, that material is not suitable for frozen products, no matter how good it looks.
+An adhesive matched to your application and freezing temperatures stays flexible across that range. If the label curls within minutes of coming out, that construction is not suitable for frozen products, no matter how good it looks.
 
 ## Test 2: Water
 
@@ -65,13 +65,13 @@ Slow failures do not show up in an hour. Adhesive can creep at the edges, clear 
 
 Write the results down, because the same test will be useful on your next order.
 
-- **Edges lift in the cold** → ask for a freezer-grade adhesive.
+- **Edges lift in the cold** → specify an adhesive matched to both your application temperature and sub-zero storage temperature.
 - **Print blurs in water** → add lamination, or switch from paper to film.
 - **Curling on an oily surface** → move to a film label with a permanent adhesive.
 - **Scuffing under friction** → add a gloss or matte laminate.
 - **Yellowing or rippling over a week** → the material is wrong for the environment, not the printing.
 
-Bring those findings into the spec sheet. "White BOPP with gloss lamination, freezer-grade adhesive" is a specification that produces the same result twice. "Glossy sticker" is not.
+Bring those findings into the spec sheet. "White BOPP with gloss lamination, adhesive matched to 18 °C application and -18 °C storage" is a specification that produces the same result twice. "Glossy sticker" is not.
 
 ## How samples work at Caihe Tech
 

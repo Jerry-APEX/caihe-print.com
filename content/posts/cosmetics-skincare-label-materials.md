@@ -9,7 +9,7 @@ updated: 2026-12-16
 chart: /images/info-cosmetics-labels.webp
 keywords: cosmetics labels, skincare label printing, cosmetic bottle labels, clear BOPP label, waterproof cosmetic labels
 image: /images/finish-matte.webp
-summary: Cosmetics labels fail for three reasons - water in the bathroom, oil on fingers, and small bottles that force a narrow label. Clear BOPP gives the no-label look on glass and PET but needs white ink under the artwork; white BOPP is the cheapest strong option; textured matte sells a premium feel; foil works best on gift sets with bold simple shapes.
+summary: Cosmetics labels fail for three reasons - water in the bathroom, oil on fingers, and small bottles that force a narrow label. Clear BOPP gives the no-label look on glass and PET when matched with high-contrast artwork; white BOPP gives crisp, opaque coverage on coloured bottles; textured matte sells a premium feel; foil works best on gift sets with bold simple shapes.
 draft: false
 ---
 
@@ -21,8 +21,8 @@ A cosmetics label has a harder life than most packaging. It sits in a wet bathro
 
 | Material | Why cosmetics brands choose it | Trade-off |
 | --- | --- | --- |
-| Clear BOPP | No-label look on glass and PET | Needs white ink under the artwork |
-| White BOPP | Opaque front label on coloured bottles | The cheapest strong option |
+| Clear BOPP | No-label look on glass and PET | Translucent ink shows dark bottle colours underneath |
+| White BOPP | Opaque front label on coloured bottles | Hides liquid visibility behind the label |
 | Textured / matte | Premium skincare feel | Slightly lower scuff resistance |
 | Foil or holographic | Accent labels on gift sets | Best with bold, simple shapes |
 
@@ -32,7 +32,7 @@ Each of these is a legitimate first choice for a different product. The mistake 
 
 Clear film is what makes a serum bottle look like the artwork is printed directly on the glass.
 
-- **It needs white ink underneath.** Without a white base layer, the artwork looks washed out on a dark or coloured product, because the liquid shows through the ink.
+- **Container colour affects legibility.** Because standard CMYK inks are translucent, dark amber glass or coloured serums show through light print unless high-contrast colours or opaque spot graphics are tested on the real bottle first.
 - **It hides the label edge better than white film** on clear glass, which is the whole point of the material.
 - **It shows surface defects.** A bubble or a speck of dust under clear film is more visible than under white film, so application matters more.
 
@@ -42,7 +42,7 @@ Use clear film when the container itself is part of the design and the product i
 
 White film is opaque, so the artwork reads the same on any bottle colour and the print looks consistent from batch to batch.
 
-- **It is the cheapest strong option** in most orders, because white film is a standard stock material.
+- **It is a reliable all-round stock** in most skincare orders, because opaque white BOPP keeps colours consistent across bottle tints.
 - **It hides what is underneath**, which covers fill lines, seams and label residue.
 - **It is the safest choice for a first order**, because there is less to go wrong at application.
 
@@ -102,7 +102,7 @@ Clear BOPP film is waterproof, but the print needs protection. With a laminate, 
 
 ### Why does my clear label look washed out?
 
-Because it needs a white ink layer under the artwork. Without it, the product colour shows through the print and the design loses contrast. Ask for white ink under the print when ordering clear film.
+Standard CMYK inks are translucent and assume a bright background. Over dark glass or coloured liquid, light tints lose contrast — test a physical sample on the filled bottle or switch to opaque white BOPP when small text must read over dark serum.
 
 ### Which label material is best for a face cream jar?
 

@@ -24,7 +24,7 @@ A sticker that peels, fades or smudges makes the product look cheap, even when t
 
 ## 1. Paper used where film is needed
 
-Paper is cheap and looks natural, but it absorbs water and oil. For bottles, jars, coolers, bathrooms or anything that gets handled a lot, choose **vinyl** or **BOPP film**. Both are waterproof, and BOPP also resists oil.
+- Paper looks natural on dry cartons, but it absorbs water and oil. For bottles, jars, coolers, bathrooms or anything that gets handled a lot, choose **vinyl** or **BOPP film**. Both are waterproof, and BOPP also resists oil.
 
 ## 2. The adhesive does not match the surface
 
@@ -34,7 +34,7 @@ The same sticker can hold perfectly on a flat cardboard box and fail on a curved
 - whether the surface is curved or textured
 - the temperature when it is applied and where it is stored (room, fridge, freezer)
 
-For frozen food, ask for freezer-grade adhesive. See our guide on [labels for frozen, wet and oily products](/guides/labels-for-frozen-wet-and-oily-products.html).
+For sub-zero storage, specify both your application temperature and storage temperature so the adhesive matches your cold chain. See our guide on [labels for frozen, wet and oily products](/guides/labels-for-frozen-wet-and-oily-products.html).
 
 ## 3. No lamination
 
