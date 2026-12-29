@@ -181,7 +181,7 @@ def head(title, desc, canon, img, schemas, extra=""):
 <meta property="og:type" content="article"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}{img}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Caihe Tech Guides" href="{BASE}/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Caihe Tech Guides" href="{BASE}/feed.xml">
 {extra}<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 {ld}
@@ -259,7 +259,7 @@ def render_post(p, posts):
 <div class="post"><article>
 <div class="meta"><b>{e(SITE['categories'][p['category']])}</b><span><i class="far fa-calendar"></i> Updated <time datetime="{p['updated']}">{p['updated']}</time></span><span><i class="far fa-clock"></i> {max(1, p['words']//220)} min read</span></div>
 <h1>{e(p['title'])}</h1>
-<div class="answer"><b>Quick answer</b>{inline(p['summary'])}</div>
+<div class="answer"><b>Quick answer</b> {inline(p['summary'])}</div>
  {hero}{chart}<div class="body">
 {p['html']}
 </div>
@@ -272,7 +272,7 @@ def render_post(p, posts):
 <h2>Related guides</h2><div class="related" style="margin-bottom:60px">{''.join(card(x) for x in rel)}</div></div>
 """ + (LIGHTBOX if p.get("chart") else "") + foot()
 
-LIGHTBOX = """<div id="lb" aria-hidden="true"><img alt=""><button aria-label="Close">&times;</button></div>
+LIGHTBOX = """<div id="lb" aria-hidden="true"><img alt="Enlarged diagram"><button aria-label="Close">&times;</button></div>
 <script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
 document.querySelectorAll('img.zoomable').forEach(function(t){t.addEventListener('click',function(){
 im.src=t.currentSrc||t.src;lb.classList.add('on');lb.setAttribute('aria-hidden','false');});});

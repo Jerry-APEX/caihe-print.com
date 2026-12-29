@@ -5,10 +5,10 @@ description: Print a unique QR code, serial or customer name on every label: how
 slug: variable-data-printing-qr-codes
 category: printing
 date: 2025-12-19
-updated: 2026-12-07
+updated: 2026-12-29
 chart: /images/info-variable-data.webp
 keywords: variable data printing, unique qr code labels, serial number labels, vdp labels, anti counterfeiting labels
-image: /images/material-vinyl-pvc.webp
+image: /images/caihe-qr-code-sticker.webp
 summary: Variable data printing puts a different code, number or name on every label in a run. You send static artwork plus a spreadsheet of codes, and digital printing merges them. It is used for anti-counterfeiting, traceability, batch and expiry data, and scan-to-win campaigns.
 ---
 
