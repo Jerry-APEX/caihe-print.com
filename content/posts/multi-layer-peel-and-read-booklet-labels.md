@@ -8,6 +8,7 @@ date: 2026-12-29
 updated: 2026-12-29
 keywords: peel and read labels, multi layer labels, booklet labels, extended content labels, cosmetic ingredient labels
 image: /images/real-multilayer-booklet-label.webp
+chart: /images/info-booklet-labels.webp
 summary: Multi-layer peel-and-read labels stack two or three printed plies onto one pressure-sensitive base so small bottles, jars and vials can carry multi-language directions, regulatory warnings or promo codes without cluttering the front design. A hinged edge keeps the top layer attached and resealable for repeated reading.
 ---
 

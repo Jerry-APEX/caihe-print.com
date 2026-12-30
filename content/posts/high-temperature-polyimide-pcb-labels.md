@@ -8,6 +8,7 @@ date: 2026-12-29
 updated: 2026-12-29
 keywords: high temperature polyimide labels, pi pcb labels, smt reflow barcode labels, kapton pcb stickers, electronics traceability labels
 image: /images/real-pi-pcb-barcode-roll.webp
+chart: /images/info-pi-pcb-labels.webp
 summary: Standard polyester and vinyl labels melt, shrink or char inside an SMT reflow oven. High-temperature polyimide (PI) labels pair a heat-stable polyimide film and matte thermal-transfer topcoat with high-temperature silicone adhesive so tiny DataMatrix and QR codes stay scannable through 260–300 °C lead-free reflow, wave soldering and chemical board washes.
 ---
 

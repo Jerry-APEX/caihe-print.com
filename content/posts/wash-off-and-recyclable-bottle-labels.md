@@ -8,6 +8,7 @@ date: 2026-12-29
 updated: 2026-12-29
 keywords: wash off bottle labels, recyclable pet bottle labels, sustainable packaging labels, caustic wash off adhesive, mono material labels
 image: /images/roll-detail-3.webp
+chart: /images/info-wash-off-recyclable.webp
 summary: A recyclable glass or PET bottle can still contaminate a recycling batch if permanent adhesive gums up hot-wash flakes or if the label stock sinks alongside PET. Matching the label to the container recycling stream — wash-off labels for returnable glass and clear PET, or mono-material BOPP on PP/HDPE — lets labels stay waterproof in use yet separate cleanly at end of life.
 ---
 

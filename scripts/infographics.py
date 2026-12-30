@@ -558,6 +558,107 @@ spec("cosmetics-labels", 1240, 720, kicker="By application",
      sub="Bathrooms, oily fingers and small bottles. The film decides whether the label still looks new after a month.",
      body=cosmetic_body())
 
+# 24 --------------------------------------------------------- booklet labels
+def booklet_body():
+    rows = [
+        ("Top face ply (outer)", "Brand logo, product name, 'Peel here' tab", "Waterproof BOPP or laminated film; peels smoothly"),
+        ("Inside top ply (page 2)", "Secondary language, directions, hidden QR", "Printed on reverse or inner laminated layer"),
+        ("Base ply (page 3)", "INCI ingredients, warnings, lot / batch code", "Permanently bonded to the bottle or jar"),
+        ("Hinge strip (4–6 mm)", "Permanent anchor edge (keep clear of text)", "Holds top ply attached for repeated resealing"),
+        ("Dry-peel starter tab", "Small non-tacky lift corner", "Easy fingernail opening without tearing"),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Layer / Zone</th><th>What Goes On It</th><th>Function</th></tr></thead><tbody>{tr}</tbody></table>
+<div class="chips" style="margin-top:18px">
+<div class="chip" style="flex:1"><b>5 mm Hinge Rule</b><i>Keep tiny text off the fold strip so copy stays legible.</i></div>
+<div class="chip" style="flex:1"><b>No Tab Overlap</b><i>On 360&deg; wraps, overlap on the hinge side, never the lift tab.</i></div>
+<div class="chip" style="flex:1"><b>Machine Ready</b><i>Supplied on 76 mm cores for standard round-bottle labelers.</i></div></div>'''
+
+spec("booklet-labels", 1240, 760, kicker="Extended content labels",
+     title="Anatomy of a 2-ply<br>peel-and-read booklet label",
+     sub="Fit 2&ndash;3&times; more multi-language ingredients and warnings onto small 30 ml bottles without adding an outer folding carton.",
+     body=booklet_body())
+
+# 25 --------------------------------------------------------- uv transfer vs clear
+def uv_transfer_body():
+    rows = [
+        ("Background film", '<span class="yes">None (carrier peels away)</span>', "Transparent film across cut shape"),
+        ("Tactile finish", '<span class="yes">Raised 3D gloss or metallic</span>', "Smooth, flat laminated film"),
+        ("Application speed", '<span class="mid">Hand rub-on (piece by piece)</span>', '<span class="yes">Fast (hand or roll labeler)</span>'),
+        ("Disconnected letters", '<span class="yes">Held in exact spacing by carrier</span>', "Held together on one clear shape"),
+        ("Best surfaces", "Matte rigid boxes, glass, metal, acrylic", "Bottles, jars, pouches, squeeze tubes"),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Feature</th><th>UV Transfer Decals</th><th>Clear Vinyl / Clear BOPP</th></tr></thead><tbody>{tr}</tbody></table>
+<div class="two" style="margin-top:18px">
+<div class="panel win"><span class="tag">Pick UV Transfer When</span><h3>Zero film edge matters</h3><ul><li>Matte black luxury boxes &amp; PR kits</li><li>Small-batch drinkware &amp; hard housings</li><li>Delicate disconnected script logos</li></ul></div>
+<div class="panel"><span class="tag">Pick Clear Stickers When</span><h3>Speed &amp; volume matter</h3><ul><li>500+ retail bottles on roll applicators</li><li>Squeeze tubes or curved flexible pouches</li><li>Fast hand-peel fulfillment lines</li></ul></div></div>'''
+
+spec("uv-transfer-vs-clear", 1240, 820, kicker="Formats &amp; finishes",
+     title="UV transfer decals vs.<br>clear vinyl &amp; BOPP stickers",
+     sub="Both put your logo directly onto glass, metal or dark boxes &mdash; but they look and apply very differently.",
+     body=uv_transfer_body())
+
+# 26 --------------------------------------------------------- pi pcb labels
+def pi_pcb_body():
+    rows = [
+        ("BOPP / Vinyl (PVC)", '<span class="no">Melts &amp; shrinks above 80&ndash;100 &deg;C</span>', "Outer cartons only &mdash; never on boards"),
+        ("Standard PET", '<span class="mid">Distorts around 150&ndash;180 &deg;C</span>', "Post-assembly housings &amp; power bricks"),
+        ("Polyimide (PI) film", '<span class="yes">Stable through 260&ndash;300 &deg;C reflow</span>', "Direct top/bottom SMT &amp; wave PCB tracking"),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Substrate</th><th>Lead-Free SMT Reflow (260 &deg;C+)</th><th>Typical Electronics Role</th></tr></thead><tbody>{tr}</tbody></table>
+<div class="chips" style="margin-top:18px">
+<div class="chip" style="flex:1"><b>1 mil (25 &mu;m) PI</b><i>Ultra-low profile for tight clearance &amp; auto SMT feeders.</i></div>
+<div class="chip" style="flex:1"><b>2 mil (50 &mu;m) PI</b><i>Extra stiffness for manual tweezer placement.</i></div>
+<div class="chip" style="flex:1"><b>Resin Ribbon + 2D</b><i>Full-resin thermal transfer keeps 5&times;5 mm DataMatrix crisp through flux wash.</i></div>
+<div class="chip" style="flex:1"><b>ESD Option</b><i>Low-static topcoat &amp; silicone adhesive protect sensitive CMOS/RF boards.</i></div></div>'''
+
+spec("pi-pcb-labels", 1240, 720, kicker="Electronics traceability",
+     title="High-temperature polyimide<br>(PI) PCB labels for SMT reflow",
+     sub="Standard films char or curl inside lead-free solder ovens. Match film thickness, silicone adhesive and resin ribbon to your oven profile.",
+     body=pi_pcb_body())
+
+# 27 --------------------------------------------------------- cable flag vs wrap
+def cable_body():
+    rows = [
+        ("Construction", "White print zone + clear film tail", "Two wings folded adhesive-to-adhesive"),
+        ("Profile on wire", '<span class="yes">Flush cylinder (pulls through conduit)</span>', "Flat projecting tag for instant reading"),
+        ("Print protection", '<span class="yes">Clear tail over-wraps &amp; seals print</span>', "Laminated face; stays off tight bends"),
+        ("Best wire diameter", "3 mm to 18 mm+ power, Cat6, harness", "1.6&ndash;3 mm fiber jumpers &amp; patch cords"),
+        ("Silicone / nylon cord", '<span class="mid">Needs film-to-film overlap</span>', '<span class="yes">Self-bonding wings never rely on cord tack</span>'),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Decision Factor</th><th>Self-Laminating Wrap</th><th>P-Type / T-Type Flag Label</th></tr></thead><tbody>{tr}</tbody></table>
+<div class="chips" style="margin-top:18px">
+<div class="chip" style="flex:1"><b>Wrap Sizing Rule</b><i>Total length &ge; 3&ndash;3.5&times; cable circumference (&pi;&times;OD) so clear tail seals over print.</i></div>
+<div class="chip" style="flex:1"><b>Example: 6 mm Cat6</b><i>Circumference ~19 mm &rarr; use 25 mm wide &times; 50&ndash;65 mm tall wrap.</i></div>
+<div class="chip" style="flex:1"><b>Pre-Printed Rolls</b><i>Sequential rack/port IDs (PN03-001) or blank thermal-transfer rolls.</i></div></div>'''
+
+spec("cable-flag-vs-wrap", 1240, 780, kicker="Wire &amp; harness ID",
+     title="Wire &amp; cable labels:<br>flag vs. self-laminating wrap",
+     sub="Ordinary stickers spring open on narrow cables. Choose wrap-around tails for conduit abrasion or self-bonding flags for thin patch cords.",
+     body=cable_body())
+
+# 28 --------------------------------------------------------- wash-off recyclable
+def washoff_body():
+    rows = [
+        ("Clear PET bottles", "White/Clear BOPP + caustic wash-off", '<span class="yes">BOPP (&lt;1.0 g/cm&sup3;) floats away from sinking PET (1.38)</span>'),
+        ("Returnable glass", "Wash-off film or wet-strength paper", '<span class="yes">Releases intact in 65&ndash;85 &deg;C alkaline bottle washer</span>'),
+        ("PP / HDPE jars", "Mono-material BOPP or PE film", '<span class="yes">Same polyolefin polymer family as container &amp; cap</span>'),
+        ("Cardboard cartons", "Uncoated FSC kraft/paper + aqueous varnish", '<span class="yes">Repulps cleanly with zero plastic laminate</span>'),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return f'''<table><thead><tr><th>Container Stream</th><th>Recycling-Friendly Label</th><th>Why It Separates Cleanly</th></tr></thead><tbody>{tr}</tbody></table>
+<div class="chips" style="margin-top:18px">
+<div class="chip" style="flex:1"><b>Ice-Bucket Safe</b><i>Caustic wash-off stays waterproof in cold water &amp; fridges; releases only in hot alkaline baths.</i></div>
+<div class="chip" style="flex:1"><b>Skip PVC on PET</b><i>Dense PVC sinks alongside PET flakes and contaminates recycled rPET resin.</i></div></div>'''
+
+spec("wash-off-recyclable", 1240, 720, kicker="Design for recycling",
+     title="Wash-off &amp; recyclable<br>bottle label matching guide",
+     sub="Match label density and adhesive release to your container stream so bottles survive cold use yet recycle cleanly.",
+     body=washoff_body())
+
 # ---------------------------------------------------------------- render
 def render(s):
     html = TMP / f"{s['key']}.html"
