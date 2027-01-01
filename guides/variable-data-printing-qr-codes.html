@@ -38,6 +38,15 @@ aside.side h4{margin:0 0 10px;font-size:17px}aside.side a{display:block;padding:
 .cta{background:var(--ink)!important;color:#cfd8dc}.cta h4{color:#fff}.cta p{font-size:14px}
 .author{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px;color:var(--mut)}
 .author i{font-size:30px;color:var(--g)}
+.gquote{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:36px}
+.gquote h3{margin:0 0 6px;font-size:24px}.gquote p{margin:0 0 18px;color:var(--mut);font-size:15px}
+.gquote .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.gquote input,.gquote textarea{width:100%;padding:11px 13px;border:1px solid #cfd8dc;border-radius:7px;font:inherit;font-size:15px;background:#fff}
+.gquote textarea{min-height:92px;resize:vertical;margin-bottom:12px}
+.gquote .qacts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.gquote button.btn{border:0;cursor:pointer;font:inherit;font-weight:600;font-size:15px}
+.gquote .wabtn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:6px;border:1px solid var(--g);color:var(--gd);font-weight:600;font-size:14.5px;background:#fff}
+.gquote .wabtn:hover{background:#e8f8f4}
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;transition:.2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.07)}.card small{color:var(--g);font-weight:700;text-transform:uppercase;font-size:12px}
 .card h3{font-size:18px;margin:6px 0}.card p{color:var(--mut);font-size:14px;margin:0}
@@ -68,7 +77,42 @@ aside.side h4{margin:0 0 10px;font-size:17px}aside.side a{display:block;padding:
 footer{background:var(--ink);color:#cfd8dc;padding:40px 0 24px;font-size:14px}footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:30px}
 footer h4{color:#fff;margin:0 0 12px}footer a{display:block;margin:5px 0}.copy{border-top:1px solid #36454b;margin-top:26px;padding-top:16px;text-align:center;color:#8a9a9f}
 @media(max-width:900px){.post{grid-template-columns:1fr}aside.side{position:static}.related,.hub{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}.post h1,.hub-hero h1{font-size:32px}footer .cols{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.related,.hub{grid-template-columns:1fr}}</style>
+@media(max-width:560px){.related,.hub,.gquote .qgrid{grid-template-columns:1fr}}</style>
+<!-- TRACKING:START -->
+<script>
+(function(){
+  try {
+    var ss = window.sessionStorage;
+    if (ss && !ss.getItem('ch_lp')) {
+      ss.setItem('ch_lp', location.pathname + location.search);
+      ss.setItem('ch_ref', document.referrer || '(direct)');
+    }
+    var sp = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+      if (ss && sp.get(k)) ss.setItem('ch_' + k, sp.get(k));
+    });
+    document.addEventListener('submit', function(e){
+      var f = e.target;
+      if (!f || !f.action || f.action.indexOf('formspree.io') === -1) return;
+      function setHidden(name, val) {
+        if (!val) return;
+        var el = f.querySelector('input[name="' + name + '"]');
+        if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = name; f.appendChild(el); }
+        el.value = val;
+      }
+      setHidden('submit_page', location.pathname);
+      if (ss) {
+        setHidden('first_landing_page', ss.getItem('ch_lp') || location.pathname);
+        setHidden('first_referrer', ss.getItem('ch_ref') || '(direct)');
+        ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+          setHidden(k, ss.getItem('ch_' + k) || '');
+        });
+      }
+    }, true);
+  } catch (_) {}
+})();
+</script>
+<!-- TRACKING:END -->
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="mailto:qq280709358@gmail.com"><i class="fas fa-envelope"></i> qq280709358@gmail.com</a><a href="https://wa.me/8619120719547"><i class="fab fa-whatsapp"></i> +86 191 2071 9547</a></div></div>
@@ -104,10 +148,26 @@ footer h4{color:#fff;margin:0 0 12px}footer a{display:block;margin:5px 0}.copy{b
 <p>Because <a href="/guides/digital-printing-vs-flexo-labels.html">digital printing</a> uses zero physical plates, VDP adds only a modest prepress database-merge setup rather than per-SKU tooling. Request a quote with your total quantity and variable field count via our <a href="/#quote">quote form</a>.</p>
 </div>
 <div class="author"><i class="fas fa-user-gear"></i><div><b>Caihe Tech Label Engineering Team</b><br>Written by the team that prints and ships these labels in our Dongguan factory. Published 2025-12-19.</div></div>
+<section class="gquote" id="guide-quote">
+<h3>Get a Factory Quote or Free Material Sample</h3>
+<p>Tell us your container, size and quantity. Free sample pack (shipping only) &amp; free cut-line proof within 24 hours.</p>
+<form class="quoteform" action="https://formspree.io/f/mnneryyq" method="POST">
+<input type="hidden" name="source" value="Guide: variable-data-printing-qr-codes">
+<div class="qgrid">
+<input type="email" name="email" placeholder="Business Email *" required aria-label="Business Email">
+<input type="text" name="name" placeholder="Name / Company" aria-label="Name or Company">
+</div>
+<textarea name="message" placeholder="Size, material or application (e.g. 50 x 30 mm waterproof BOPP roll labels, 5,000 pcs)..." required aria-label="Project details"></textarea>
+<div class="qacts">
+<button type="submit" class="btn">Send Quote Request</button>
+<a class="wabtn" href="https://wa.me/8619120719547?text=Hi%20Caihe%20Tech%2C%20I%20read%20your%20guide%20(variable-data-printing-qr-codes)%20and%20need%20a%20quote%3A"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</a>
+</div>
+</form>
+</section>
 </article>
 <aside class="side">
 <div><h4>On this page</h4><a href="#1-four-practical-ways-brands-use-variable-data-labels">1. Four practical ways brands use variable data labels</a><a href="#2-how-the-artwork-spreadsheet-workflow-works">2. How the artwork + spreadsheet workflow works</a><a href="#3-sizing-rules-so-every-qr-code-scans-on-the-first-try">3. Sizing rules so every QR code scans on the first try</a><a href="#4-keeping-roll-sequence-intact-for-your-packing-line">4. Keeping roll sequence intact for your packing line</a><a href="#faq">FAQ</a></div>
-<div class="cta"><h4>Need a quote?</h4><p>Free samples (you only pay shipping), free cut-line proof, bulk in about 7 days.</p><a class="btn" href="/#quote">Get a Free Quote</a></div>
+<div class="cta"><h4>Need a quote?</h4><p>Free samples (you only pay shipping), free cut-line proof, bulk in about 7 days.</p><a class="btn" href="#guide-quote">Get a Free Quote</a></div>
 </aside></div>
 <h2>Related guides</h2><div class="related" style="margin-bottom:60px"><a class="card has-thumb" href="/guides/why-printed-colors-dont-match-screen.html" data-cat="printing"><span class="ph"><img src="/images/thumbs/screen-printer-sample-720.webp" alt="Why Printed Sticker Colors Don&#x27;t Match Your Screen" width="720" height="540" loading="lazy" decoding="async"><span class="ph-t"><small>Printing Technology</small><h3>Why Printed Sticker Colors Don&#x27;t Match Your Screen</h3><p>Stickers look darker or duller than your screen? Why RGB and CMYK differ, how Pantone and material affect color, and how to fix it.</p></span></span></a><a class="card has-thumb" href="/guides/digital-printing-vs-flexo-labels.html" data-cat="printing"><span class="ph"><img src="/images/thumbs/machine-hp-indigo-720.webp" alt="5 Reasons Digital Printing Beats Flexo for Custom Labels" width="720" height="540" loading="lazy" decoding="async"><span class="ph-t"><small>Printing Technology</small><h3>5 Reasons Digital Printing Beats Flexo for Custom Labels</h3><p>Why HP Indigo digital suits custom labels: no plate fees, accurate Pantone matching, variable data, short lead time. Compared with flexo.</p></span></span></a><a class="card has-thumb" href="/guides/screen-printing-vs-flexo-labels.html" data-cat="printing"><span class="ph"><img src="/images/thumbs/screen-print-opaque-white-720.webp" alt="Screen Printing vs. Flexo: Which Gives Premium Labels?" width="720" height="540" loading="lazy" decoding="async"><span class="ph-t"><small>Printing Technology</small><h3>Screen Printing vs. Flexo: Which Gives Premium Labels?</h3><p>Screen printing lays down thick ink for a raised, tactile label with solid white. Compare screen, flexo and digital on feel and cost.</p></span></span></a></div></div>
 <div id="lb" aria-hidden="true"><img alt="Enlarged diagram"><button aria-label="Close">&times;</button></div>
@@ -120,5 +180,5 @@ lb.addEventListener('click',close);document.addEventListener('keydown',function(
 <div><h4>Products</h4><a href="/stickers.html">Custom Stickers</a><a href="/roll-labels.html">Roll Labels</a><a href="/manuals.html">Manuals</a><a href="/labeling-machine.html">Labeling Machines</a></div>
 <div><h4>Learn</h4><a href="/guides/">All Guides</a><a href="/factory.html">Factory</a><a href="/feed.xml">RSS</a></div>
 <div><h4>Contact</h4><a href="mailto:qq280709358@gmail.com">qq280709358@gmail.com</a><a href="https://wa.me/8619120719547">WhatsApp +86 191 2071 9547</a><span>Dongguan, China</span></div>
-</div><div class="copy">&copy; 2026 Caihe Tech. All Rights Reserved.</div></div></footer>
+</div><div class="copy">&copy; 2027 Caihe Tech. All Rights Reserved.</div></div></footer>
 </body></html>

@@ -214,6 +214,41 @@ footer.ch-ftr{background:#1f2a2e;color:#cfd8dc;padding:48px 5% 26px;font-size:14
 @media(max-width:900px){.ch-ftr-cols{grid-template-columns:1fr 1fr}}
 
     </style>
+<!-- TRACKING:START -->
+<script>
+(function(){
+  try {
+    var ss = window.sessionStorage;
+    if (ss && !ss.getItem('ch_lp')) {
+      ss.setItem('ch_lp', location.pathname + location.search);
+      ss.setItem('ch_ref', document.referrer || '(direct)');
+    }
+    var sp = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+      if (ss && sp.get(k)) ss.setItem('ch_' + k, sp.get(k));
+    });
+    document.addEventListener('submit', function(e){
+      var f = e.target;
+      if (!f || !f.action || f.action.indexOf('formspree.io') === -1) return;
+      function setHidden(name, val) {
+        if (!val) return;
+        var el = f.querySelector('input[name="' + name + '"]');
+        if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = name; f.appendChild(el); }
+        el.value = val;
+      }
+      setHidden('submit_page', location.pathname);
+      if (ss) {
+        setHidden('first_landing_page', ss.getItem('ch_lp') || location.pathname);
+        setHidden('first_referrer', ss.getItem('ch_ref') || '(direct)');
+        ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+          setHidden(k, ss.getItem('ch_' + k) || '');
+        });
+      }
+    }, true);
+  } catch (_) {}
+})();
+</script>
+<!-- TRACKING:END -->
 </head>
 <body>
 
@@ -451,6 +486,22 @@ footer.ch-ftr{background:#1f2a2e;color:#cfd8dc;padding:48px 5% 26px;font-size:14
         </div>
     </section>
 
+    <section id="inquiry" style="max-width:760px;margin:56px auto 0;padding:0 24px;">
+        <div style="background:#f5f7f8;border:1px solid #e3e7e9;border-radius:14px;padding:32px 28px;">
+            <h2 style="font-family:Oswald,sans-serif;font-size:28px;margin:0 0 8px;text-align:center;">Request Factory Samples or Direct Quote</h2>
+            <p style="color:#5f6b70;font-size:15px;margin:0 0 22px;text-align:center;">OEM / ODM roll labels, specialty industrial labels &amp; automated labeling machines — shipped direct from Dongguan.</p>
+            <form class="quoteform" action="https://formspree.io/f/mnneryyq" method="POST">
+                <input type="hidden" name="source" value="Factory Page">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px;">
+                    <input type="email" name="email" placeholder="Business Email *" required aria-label="Business Email" style="width:100%;padding:12px 14px;border:1px solid #cfd8dc;border-radius:8px;font-size:15px;box-sizing:border-box;">
+                    <input type="text" name="name" placeholder="Your Name / Company" aria-label="Your Name or Company" style="width:100%;padding:12px 14px;border:1px solid #cfd8dc;border-radius:8px;font-size:15px;box-sizing:border-box;">
+                </div>
+                <textarea name="message" placeholder="Tell us your label specs, quantity or machine inquiry..." required aria-label="Project details" style="width:100%;min-height:100px;padding:12px 14px;border:1px solid #cfd8dc;border-radius:8px;font-size:15px;margin-bottom:14px;box-sizing:border-box;font-family:inherit;"></textarea>
+                <button type="submit" style="width:100%;background:#00b894;color:#fff;border:0;border-radius:8px;padding:13px 20px;font-size:16px;font-weight:600;cursor:pointer;">Send Factory Inquiry</button>
+            </form>
+        </div>
+    </section>
+
     <section class="related-guides" style="max-width:1100px;margin:60px auto 0;padding:0 24px;"><h2 style="font-family:Oswald,sans-serif;font-size:24px;margin:0 0 6px;">Guides for this product</h2><p style="color:#5f6b70;font-size:15px;margin:0 0 18px;">Specs, pitfalls and cost factors, written by the people who print and build it.</p><ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 24px;"><li style="border-bottom:1px solid #e3e7e9;padding:10px 0;"><a href="/guides/how-to-order-custom-stickers-from-a-factory.html">How to order from a China factory</a></li><li style="border-bottom:1px solid #e3e7e9;padding:10px 0;"><a href="/guides/ordering-stickers-from-overseas.html">Ordering overseas without getting burned</a></li><li style="border-bottom:1px solid #e3e7e9;padding:10px 0;"><a href="/guides/digital-printing-vs-flexo-labels.html">Why we print digitally on HP Indigo</a></li><li style="border-bottom:1px solid #e3e7e9;padding:10px 0;"><a href="/guides/test-a-label-before-bulk-order.html">Testing a label before a bulk order</a></li></ul></section>
 <footer class="ch-ftr"><div class="ch-ftr-in">
 <div class="ch-ftr-cols">
@@ -459,7 +510,7 @@ footer.ch-ftr{background:#1f2a2e;color:#cfd8dc;padding:48px 5% 26px;font-size:14
 <div><h4>Learn &amp; Company</h4><a href="/guides/">All Guides</a><a href="/factory.html">Our Factory</a><a href="/feed.xml">RSS Feed</a><a href="/#quote">Request Samples</a></div>
 <div><h4>Contact</h4><a href="mailto:qq280709358@gmail.com">qq280709358@gmail.com</a><a href="https://wa.me/8619120719547">WhatsApp +86 191 2071 9547</a><span style="display:block;margin-top:6px;color:#90a4ae">Dongguan, Guangdong, China</span></div>
 </div>
-<div class="ch-ftr-copy">&copy; 2026 Caihe Tech. All Rights Reserved.</div>
+<div class="ch-ftr-copy">&copy; 2027 Caihe Tech. All Rights Reserved.</div>
 </div></footer>
 
 </body>

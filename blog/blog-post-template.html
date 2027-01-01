@@ -56,6 +56,41 @@
             .content h1 { font-size: 2rem; }
         }
     </style>
+<!-- TRACKING:START -->
+<script>
+(function(){
+  try {
+    var ss = window.sessionStorage;
+    if (ss && !ss.getItem('ch_lp')) {
+      ss.setItem('ch_lp', location.pathname + location.search);
+      ss.setItem('ch_ref', document.referrer || '(direct)');
+    }
+    var sp = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+      if (ss && sp.get(k)) ss.setItem('ch_' + k, sp.get(k));
+    });
+    document.addEventListener('submit', function(e){
+      var f = e.target;
+      if (!f || !f.action || f.action.indexOf('formspree.io') === -1) return;
+      function setHidden(name, val) {
+        if (!val) return;
+        var el = f.querySelector('input[name="' + name + '"]');
+        if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = name; f.appendChild(el); }
+        el.value = val;
+      }
+      setHidden('submit_page', location.pathname);
+      if (ss) {
+        setHidden('first_landing_page', ss.getItem('ch_lp') || location.pathname);
+        setHidden('first_referrer', ss.getItem('ch_ref') || '(direct)');
+        ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+          setHidden(k, ss.getItem('ch_' + k) || '');
+        });
+      }
+    }, true);
+  } catch (_) {}
+})();
+</script>
+<!-- TRACKING:END -->
 </head>
 <body>
 

@@ -280,6 +280,41 @@ footer.ch-ftr{background:#1f2a2e;color:#cfd8dc;padding:48px 5% 26px;font-size:14
 @media(max-width:900px){.ch-ftr-cols{grid-template-columns:1fr 1fr}}
 
     </style>
+<!-- TRACKING:START -->
+<script>
+(function(){
+  try {
+    var ss = window.sessionStorage;
+    if (ss && !ss.getItem('ch_lp')) {
+      ss.setItem('ch_lp', location.pathname + location.search);
+      ss.setItem('ch_ref', document.referrer || '(direct)');
+    }
+    var sp = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+      if (ss && sp.get(k)) ss.setItem('ch_' + k, sp.get(k));
+    });
+    document.addEventListener('submit', function(e){
+      var f = e.target;
+      if (!f || !f.action || f.action.indexOf('formspree.io') === -1) return;
+      function setHidden(name, val) {
+        if (!val) return;
+        var el = f.querySelector('input[name="' + name + '"]');
+        if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = name; f.appendChild(el); }
+        el.value = val;
+      }
+      setHidden('submit_page', location.pathname);
+      if (ss) {
+        setHidden('first_landing_page', ss.getItem('ch_lp') || location.pathname);
+        setHidden('first_referrer', ss.getItem('ch_ref') || '(direct)');
+        ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+          setHidden(k, ss.getItem('ch_' + k) || '');
+        });
+      }
+    }, true);
+  } catch (_) {}
+})();
+</script>
+<!-- TRACKING:END -->
 </head>
 <body>
 
@@ -540,7 +575,7 @@ footer.ch-ftr{background:#1f2a2e;color:#cfd8dc;padding:48px 5% 26px;font-size:14
             <h2 class="section-title" style="margin-bottom:10px;">Get Sticker Quote</h2>
             <p style="text-align:center; color:#666; margin-bottom:30px;">Tell us quantity & size. No hidden fees.</p>
             
-            <form action="https://formspree.io/f/mnneryyq" method="POST">
+            <form class="quoteform" action="https://formspree.io/f/mnneryyq" method="POST">
                 <input type="hidden" name="source" value="Stickers Detail Page">
                 
                 <div class="form-row">
@@ -564,7 +599,7 @@ footer.ch-ftr{background:#1f2a2e;color:#cfd8dc;padding:48px 5% 26px;font-size:14
 <div><h4>Learn &amp; Company</h4><a href="/guides/">All Guides</a><a href="/factory.html">Our Factory</a><a href="/feed.xml">RSS Feed</a><a href="/#quote">Request Samples</a></div>
 <div><h4>Contact</h4><a href="mailto:qq280709358@gmail.com">qq280709358@gmail.com</a><a href="https://wa.me/8619120719547">WhatsApp +86 191 2071 9547</a><span style="display:block;margin-top:6px;color:#90a4ae">Dongguan, Guangdong, China</span></div>
 </div>
-<div class="ch-ftr-copy">&copy; 2026 Caihe Tech. All Rights Reserved.</div>
+<div class="ch-ftr-copy">&copy; 2027 Caihe Tech. All Rights Reserved.</div>
 </div></footer>
 
     <script>

@@ -38,6 +38,41 @@ p.lede{color:var(--mut);font-size:17.5px;max-width:56ch;margin:0 0 30px}
 .alt{color:var(--gd);font-weight:600;font-size:15px;text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:13.5px}
 </style>
+<!-- TRACKING:START -->
+<script>
+(function(){
+  try {
+    var ss = window.sessionStorage;
+    if (ss && !ss.getItem('ch_lp')) {
+      ss.setItem('ch_lp', location.pathname + location.search);
+      ss.setItem('ch_ref', document.referrer || '(direct)');
+    }
+    var sp = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+      if (ss && sp.get(k)) ss.setItem('ch_' + k, sp.get(k));
+    });
+    document.addEventListener('submit', function(e){
+      var f = e.target;
+      if (!f || !f.action || f.action.indexOf('formspree.io') === -1) return;
+      function setHidden(name, val) {
+        if (!val) return;
+        var el = f.querySelector('input[name="' + name + '"]');
+        if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = name; f.appendChild(el); }
+        el.value = val;
+      }
+      setHidden('submit_page', location.pathname);
+      if (ss) {
+        setHidden('first_landing_page', ss.getItem('ch_lp') || location.pathname);
+        setHidden('first_referrer', ss.getItem('ch_ref') || '(direct)');
+        ['utm_source','utm_medium','utm_campaign','utm_term','gclid'].forEach(function(k){
+          setHidden(k, ss.getItem('ch_' + k) || '');
+        });
+      }
+    }, true);
+  } catch (_) {}
+})();
+</script>
+<!-- TRACKING:END -->
 </head>
 <body>
 <header><div class="wrap">
@@ -64,6 +99,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-siz
 </div>
 </div></main>
 
-<footer><div class="wrap">&copy; 2026 Caihe Tech. Custom stickers and roll labels, printed in Dongguan, China.</div></footer>
+<footer><div class="wrap">&copy; 2027 Caihe Tech. Custom stickers and roll labels, printed in Dongguan, China.</div></footer>
 </body>
 </html>
