@@ -659,6 +659,209 @@ spec("wash-off-recyclable", 1240, 720, kicker="Design for recycling",
      sub="Match label density and adhesive release to your container stream so bottles survive cold use yet recycle cleanly.",
      body=washoff_body())
 
+# 29 --------------------------------------------------------- unwind direction chart
+def _unwind_svg(num, rot, wind_in=False):
+    fill_lbl = "#e8f8f4" if not wind_in else "#eef2f4"
+    stroke_lbl = "#00916f" if not wind_in else "#5f6b70"
+    dash = 'stroke-dasharray="4,3"' if wind_in else ""
+    rx, ry, rw, rh = (65, 63, 50, 56) if abs(rot) == 90 else (56, 68, 68, 44)
+    return f'''<svg viewBox="0 0 180 150" width="100%" height="132" style="display:block;margin:0 auto 6px">
+      <ellipse cx="90" cy="40" rx="46" ry="22" fill="#dfe6e9" stroke="#1f2a2e" stroke-width="2.2"/>
+      <ellipse cx="90" cy="40" rx="18" ry="8.5" fill="#fff" stroke="#1f2a2e" stroke-width="2"/>
+      <path d="M44,40 L44,126 L136,126 L136,40" fill="#f7f9fa" stroke="#1f2a2e" stroke-width="2"/>
+      <ellipse cx="90" cy="40" rx="46" ry="22" fill="#eef2f4" stroke="#1f2a2e" stroke-width="2.2"/>
+      <ellipse cx="90" cy="40" rx="18" ry="8.5" fill="#fff" stroke="#1f2a2e" stroke-width="2"/>
+      <rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="5" fill="{fill_lbl}" stroke="{stroke_lbl}" stroke-width="2" {dash}/>
+      <g transform="translate(90,91) rotate({rot})">
+        <text x="0" y="5" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14.5" font-weight="700" fill="#1f2a2e">ABC &#8593;</text>
+      </g>
+      <path d="M90,129 L90,145 M84,139 L90,146 L96,139" stroke="#00b894" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </svg>'''
+
+def unwind_body():
+    out_items = [
+        ("#1 Top Off", 180, False, "Top edge feeds first"),
+        ("#2 Bottom Off", 0, False, "Bottom edge feeds first"),
+        ("#3 Right Off", -90, False, "Right side feeds first"),
+        ("#4 Left Off", 90, False, "Left side feeds first"),
+    ]
+    in_items = [
+        ("#5 Top In", 180, True, "Inside wind, top first"),
+        ("#6 Bottom In", 0, True, "Inside wind, bottom first"),
+        ("#7 Right In", -90, True, "Inside wind, right first"),
+        ("#8 Left In", 90, True, "Inside wind, left first"),
+    ]
+    def row_html(items, badge):
+        cards = ""
+        for name, rot, wi, desc in items:
+            cards += (f'<div style="background:#fff;border:1.5px solid {"#00b894" if not wi else "#cfd8dc"};'
+                      f'border-radius:12px;padding:12px 10px;text-align:center">'
+                      f'<span style="font-size:11px;font-weight:700;color:{"#00916f" if not wi else "#5f6b70"};'
+                      f'text-transform:uppercase;letter-spacing:1px">{badge}</span>'
+                      f'{_unwind_svg(name, rot, wi)}'
+                      f'<b style="font-family:Oswald,sans-serif;font-size:20px;display:block">{name}</b>'
+                      f'<span style="font-size:13.5px;color:#5f6b70">{desc}</span></div>')
+        return f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px">{cards}</div>'
+    return (row_html(out_items, "Wind Out (Face Outside)") +
+            row_html(in_items, "Wind In (Face Inside)") +
+            '''<div class="chips" style="margin-top:8px">
+            <div class="chip" style="flex:1"><b>3" Core (76 mm)</b><i>Standard for inline &amp; semi-auto bottle labelers.</i></div>
+            <div class="chip" style="flex:1"><b>1" Core (25 mm)</b><i>Compact rolls for desktop printers &amp; hand dispensers.</i></div>
+            <div class="chip" style="flex:1"><b>Most Common: #3 &amp; #4</b><i>Horizontal bottle wrap applicators usually feed #3 or #4.</i></div></div>''')
+
+spec("unwind-direction-chart", 1240, 860, kicker="Roll specification",
+     title="Roll label unwind chart (#1&ndash;#8)<br>&amp; core sizing at a glance",
+     sub="Arrow shows label web travel off the roll. Confirm #1&ndash;#8 before printing so your applicator never applies labels upside down.",
+     body=unwind_body())
+
+# 30 --------------------------------------------------------- tamper evident types
+def tamper_body():
+    svg = '''<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px">
+      <div class="panel win" style="padding:20px">
+        <span class="tag">1. Full-Transfer VOID</span>
+        <svg viewBox="0 0 300 120" width="100%" height="110"><rect x="10" y="72" width="280" height="36" rx="6" fill="#dfe6e9"/>
+          <text x="30" y="96" font-family="Oswald" font-size="18" font-weight="700" fill="#c0392b">VOID   OPENED   VOID</text>
+          <path d="M10,72 L155,72 L245,22 L100,22 Z" fill="#1f2a2e" opacity=".9"/>
+          <text x="65" y="54" font-family="Oswald" font-size="15" fill="#6fe0c4">PEELING FILM &#8599;</text></svg>
+        <h3>Leaves alert text behind</h3>
+        <p style="font-size:15px;color:#5f6b70;margin-top:4px">Splits on removal &mdash; bold VOID / OPENED pattern stays bonded to shipping cartons &amp; pouches.</p>
+      </div>
+      <div class="panel" style="padding:20px">
+        <span class="tag">2. Non-Residue VOID</span>
+        <svg viewBox="0 0 300 120" width="100%" height="110"><rect x="10" y="72" width="280" height="36" rx="6" fill="#eef2f4" stroke="#cfd8dc"/>
+          <text x="32" y="95" font-family="Inter" font-size="14" font-weight="600" fill="#00916f">Clean surface &mdash; zero sticky glue</text>
+          <path d="M18,70 L165,70 L255,18 L108,18 Z" fill="#2980b9"/>
+          <text x="82" y="50" font-family="Oswald" font-size="16" font-weight="700" fill="#fff">OPEN VOID</text></svg>
+        <h3>Reveals inside film only</h3>
+        <p style="font-size:15px;color:#5f6b70;margin-top:4px">Message appears in the lifted seal without marring electronics, glass, metal or painted doors.</p>
+      </div>
+      <div class="panel" style="padding:20px">
+        <span class="tag">3. Destructible Vinyl</span>
+        <svg viewBox="0 0 300 120" width="100%" height="110"><rect x="10" y="72" width="280" height="36" rx="6" fill="#dfe6e9"/>
+          <rect x="28" y="48" width="140" height="26" rx="3" fill="#fff" stroke="#1f2a2e" stroke-width="2"/>
+          <polygon points="175,44 198,34 205,52 182,60" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+          <polygon points="208,28 232,22 236,40 214,44" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+          <polygon points="196,62 222,56 226,70 202,72" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+          <text x="44" y="66" font-family="Oswald" font-size="14" fill="#1f2a2e">SN: 004918</text></svg>
+        <h3>Fragments into tiny chips</h3>
+        <p style="font-size:15px;color:#5f6b70;margin-top:4px">Brittle cast film shatters at the edge &mdash; stops serial-number &amp; warranty-tag swapping.</p>
+      </div>
+    </div>'''
+    rows = [
+        ("Shipping cartons &amp; pharma boxes", "Full-Transfer VOID PET or paper seal", "Instant visible evidence on cardboard/film"),
+        ("Devices, lenses &amp; cosmetic compacts", "Non-Residue (Dry-Peel) VOID PET", "Tamper proof without sticky cleanup"),
+        ("PCB warranty &amp; calibration tags", "Ultra-Destructible Vinyl", "Cannot be lifted intact with heat or blades"),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return svg + f"<table><thead><tr><th>Target Surface</th><th>Recommended Seal</th><th>Why Buyers Pick It</th></tr></thead><tbody>{tr}</tbody></table>"
+
+spec("tamper-evident-types", 1240, 820, kicker="Security &amp; anti-tamper",
+     title="Tamper-evident labels:<br>3 ways to stop unauthorized opening",
+     sub="Pick how the seal breaks based on whether sticky residue is welcome on the package or must come off clean.",
+     body=tamper_body())
+
+# 31 --------------------------------------------------------- vial edge lifting
+def vial_body():
+    diag = '''<div class="two" style="margin-bottom:18px">
+      <div class="panel" style="border:2px solid #e6b0aa;background:#fff9f8">
+        <span class="tag" style="color:#c0392b">Why Edges Lift ("Flagging")</span>
+        <svg viewBox="0 0 460 150" width="100%" height="138">
+          <circle cx="230" cy="82" r="46" fill="#eef2f4" stroke="#1f2a2e" stroke-width="2.5"/>
+          <text x="230" y="86" text-anchor="middle" font-family="Oswald" font-size="12.5" fill="#5f6b70">10&ndash;20 mm Vial</text>
+          <path d="M140,36 Q184,36 184,82 A46,46 0 0,0 276,82 Q276,36 320,36" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+          <text x="64" y="28" font-family="Inter" font-size="13" font-weight="700" fill="#c0392b">Stiff film springs flat &#8593;</text>
+          <text x="296" y="28" font-family="Inter" font-size="13" font-weight="700" fill="#c0392b">&#8593; Wing lifts in 24h</text>
+        </svg>
+        <h3>Thick facestock + wrong grain</h3>
+        <ul><li>Thick vinyl/paper acts like a coiled spring on &lt;25 mm tubes</li><li>Heavy gloss laminate doubles film stiffness</li><li>Silicone mold release or oil weakens initial tack</li></ul>
+      </div>
+      <div class="panel win">
+        <span class="tag">How Factory Vial Labels Stay Flat</span>
+        <svg viewBox="0 0 460 150" width="100%" height="138">
+          <circle cx="230" cy="82" r="46" fill="#e8f8f4" stroke="#1f2a2e" stroke-width="2.5"/>
+          <text x="230" y="86" text-anchor="middle" font-family="Oswald" font-size="12.5" fill="#00916f">Tight Conform</text>
+          <circle cx="230" cy="82" r="51" fill="none" stroke="#00b894" stroke-width="4.5"/>
+          <path d="M230,26 L248,32" stroke="#00916f" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="260" y="32" font-family="Inter" font-size="13" font-weight="700" fill="#00916f">Thin BOPP/PE + 3 mm overlap</text>
+        </svg>
+        <h3>Thin conformable film + mandrel tack</h3>
+        <ul><li>Thin BOPP/PE or thin paper with UV varnish instead of thick lam</li><li>Grain direction aligned parallel to the bottle height</li><li>Full-wrap 2&ndash;3 mm film-on-film overlap locks the tail down</li></ul>
+      </div>
+    </div>'''
+    return diag + '''<div class="chips">
+      <div class="chip" style="flex:1"><b>&le;15 mm Vials</b><i>Use thin film + UV varnish + 3 mm overlap tail.</i></div>
+      <div class="chip" style="flex:1"><b>16&ndash;25 mm Dropper</b><i>50 &mu;m BOPP + tight-mandrel adhesive; keep 2 mm gap or overlap.</i></div>
+      <div class="chip" style="flex:1"><b>Too Much Copy?</b><i>Switch to a 2-layer peel-and-read booklet label.</i></div></div>'''
+
+spec("vial-edge-lifting", 1240, 780, kicker="Small-diameter containers",
+     title="10ml&ndash;30ml vial &amp; dropper labels:<br>how to stop edge lifting",
+     sub="On narrow glass and HDPE tubes, stiffness beats glue. Lower the facestock memory first, then lock the seam.",
+     body=vial_body())
+
+# 32 --------------------------------------------------------- digital vs rotary die
+def diecut_body():
+    flow = '''<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px">
+      <div class="chip" style="text-align:center;border-top:4px solid #00b894"><b>1. Unwind &amp; Lam</b><i>Cold gloss/matte film shields print</i></div>
+      <div class="chip" style="text-align:center;border-top:4px solid #00b894"><b>2. CCD Mark Scan</b><i>Reads black eye-marks for precision</i></div>
+      <div class="chip" style="text-align:center;border-top:4px solid #00b894"><b>3. Servo Blades</b><i>4+ carbide heads cut any vector path</i></div>
+      <div class="chip" style="text-align:center;border-top:4px solid #00b894"><b>4. Waste Matrix</b><i>Strips skeleton cleanly off liner</i></div>
+      <div class="chip" style="text-align:center;border-top:4px solid #00b894"><b>5. Roll Slitting</b><i>Splits web into finished 1"/3" cores</i></div>
+    </div>'''
+    rows = [
+        ("Tooling / die fee", '<span class="yes">$0 (cuts straight from AI/PDF vector)</span>', "Steel / flexible magnetic die per shape"),
+        ("Shape change time", '<span class="yes">Minutes (load new cut file)</span>', "Wait for die fabrication + cylinder swap"),
+        ("Best order profile", "Multi-SKU launches, custom contours, 100&ndash;10,000 pcs", "Single shape repeated at 20,000&ndash;500,000+ pcs"),
+        ("Corner &amp; micro-detail", "Great for custom logos &amp; sample runs", '<span class="yes">Fastest linear speed on high-volume webs</span>'),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return flow + f"<table><thead><tr><th>Comparison</th><th>Digital Servo-Blade Finisher</th><th>Rotary Steel / Magnetic Die</th></tr></thead><tbody>{tr}</tbody></table>"
+
+spec("digital-vs-rotary-die", 1240, 740, kicker="Converting &amp; machinery",
+     title="Digital blade die-cutting vs.<br>rotary steel dies",
+     sub="How roll-to-roll digital finishers cut any custom sticker contour with zero tooling fees &mdash; and when rotary dies take over.",
+     body=diecut_body())
+
+# 33 --------------------------------------------------------- manual binding types
+def manual_body():
+    cards = '''<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px">
+      <div class="panel win" style="padding:18px;text-align:center">
+        <span class="tag">2&ndash;12 Panels</span>
+        <svg viewBox="0 0 180 100" width="100%" height="88"><polyline points="18,78 54,24 90,78 126,24 162,78" fill="none" stroke="#00916f" stroke-width="5" stroke-linejoin="round"/></svg>
+        <h3 style="font-size:22px">Z-Fold / Accordion</h3>
+        <p style="font-size:14.5px;color:#5f6b70">Single sheet, no staples, ultra-thin stack.</p>
+      </div>
+      <div class="panel" style="padding:18px;text-align:center">
+        <span class="tag">Multi-Language</span>
+        <svg viewBox="0 0 180 100" width="100%" height="88"><rect x="34" y="20" width="112" height="62" rx="4" fill="#e8f8f4" stroke="#00916f" stroke-width="3"/><line x1="90" y1="20" x2="90" y2="82" stroke="#00916f" stroke-width="2" stroke-dasharray="4,3"/><line x1="34" y1="51" x2="146" y2="51" stroke="#00916f" stroke-width="2" stroke-dasharray="4,3"/></svg>
+        <h3 style="font-size:22px">Map-Fold Insert</h3>
+        <p style="font-size:14.5px;color:#5f6b70">Large sheet folded down to thumb-size box cavity.</p>
+      </div>
+      <div class="panel" style="padding:18px;text-align:center">
+        <span class="tag">8&ndash;64 Pages</span>
+        <svg viewBox="0 0 180 100" width="100%" height="88"><path d="M24,72 L90,56 L156,72 L156,24 L90,40 L24,24 Z" fill="#f7f9fa" stroke="#1f2a2e" stroke-width="2.5"/><line x1="90" y1="40" x2="90" y2="56" stroke="#00b894" stroke-width="4"/></svg>
+        <h3 style="font-size:22px">Saddle-Stitched</h3>
+        <p style="font-size:14.5px;color:#5f6b70">2 wire staples on spine; opens flat; 4-page multiples.</p>
+      </div>
+      <div class="panel" style="padding:18px;text-align:center">
+        <span class="tag">64+ Pages</span>
+        <svg viewBox="0 0 180 100" width="100%" height="88"><rect x="34" y="26" width="112" height="44" rx="3" fill="#1f2a2e"/><rect x="38" y="62" width="104" height="14" fill="#fff" stroke="#1f2a2e" stroke-width="2"/></svg>
+        <h3 style="font-size:22px">Perfect Bound</h3>
+        <p style="font-size:14.5px;color:#5f6b70">Glued square spine; durable multi-region catalogs.</p>
+      </div>
+    </div>'''
+    rows = [
+        ("Small skincare, pharma &amp; earbud boxes", "Map-Fold or Z-Fold", "60&ndash;80 gsm uncoated offset (folds crisp, low bulk)"),
+        ("Appliances, power tools &amp; electronics", "Saddle-Stitched Booklet (8&ndash;64p)", "80&ndash;105 gsm inside + 157&ndash;200 gsm cover"),
+        ("Multi-language user guides &amp; catalogs", "Perfect-Bound Book (64p+)", "80&ndash;128 gsm inside + 250 gsm matte/gloss cover"),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return cards + f"<table><thead><tr><th>Packaging Scenario</th><th>Best Format</th><th>Typical Paper Spec</th></tr></thead><tbody>{tr}</tbody></table>"
+
+spec("manual-binding-types", 1240, 780, kicker="Product manuals &amp; inserts",
+     title="Instruction manual formats:<br>Z-fold, map-fold, saddle-stitch &amp; perfect bound",
+     sub="Match page count and paper weight to your retail box cavity so inserts never bulge the carton.",
+     body=manual_body())
+
 # ---------------------------------------------------------------- render
 def render(s):
     html = TMP / f"{s['key']}.html"

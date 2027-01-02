@@ -61,6 +61,21 @@ def md_to_html(md):
             while i < len(lines) and re.match(r"^\s*([-*]|\d+\.)\s+", lines[i]):
                 items.append(re.sub(r"^\s*([-*]|\d+\.)\s+", "", lines[i])); i += 1
             out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); continue
+        if ln.startswith(":::cards"):
+            cls = "vgrid v2" if ln.strip() == ":::cards2" else "vgrid"
+            i += 1; cards = []
+            while i < len(lines) and not lines[i].strip().startswith(":::"):
+                row = [c.strip() for c in lines[i].split("|")]
+                if len(row) >= 3 and row[0]:
+                    src, ttl, cap = row[0], row[1], " | ".join(row[2:])
+                    cards.append(
+                        f'<figure class="vcard"><img src="{e(src)}" alt="{e(ttl)}" class="zoomable" loading="lazy">'
+                        f'<figcaption><strong>{inline(ttl)}</strong><span>{inline(cap)}</span></figcaption></figure>'
+                    )
+                i += 1
+            if i < len(lines): i += 1
+            if cards: out.append(f'<div class="{cls}">' + "".join(cards) + "</div>")
+            continue
         if ln.startswith(">"):
             q = []
             while i < len(lines) and lines[i].startswith(">"):
@@ -148,7 +163,15 @@ aside.side h4{margin:0 0 10px;font-size:17px}aside.side a{display:block;padding:
 .chart{margin:26px 0 6px}.chart img{width:100%;border:1px solid var(--line);border-radius:12px;
   box-shadow:0 8px 24px rgba(31,42,46,.07)}
 .chart figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:9px}
-.chart img.zoomable{cursor:zoom-in}
+.chart img.zoomable,.vcard img.zoomable{cursor:zoom-in}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.vgrid.v2{grid-template-columns:repeat(2,1fr)}
+.vcard{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(31,42,46,.05)}
+.vcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:0;margin:0;transition:transform .35s ease}
+.vcard:hover img{transform:scale(1.03)}
+.vcard figcaption{padding:14px 16px;background:#fff}
+.vcard figcaption strong{display:block;font-family:Oswald,sans-serif;font-size:18px;color:var(--ink);margin-bottom:4px;line-height:1.25}
+.vcard figcaption span{display:block;font-size:14px;color:var(--mut);line-height:1.5}
 #lb{position:fixed;inset:0;background:rgba(15,22,25,.92);display:none;align-items:center;justify-content:center;
   z-index:200;padding:24px;cursor:zoom-out}#lb.on{display:flex}
 #lb img{max-width:min(1500px,96vw);max-height:94vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
@@ -159,8 +182,8 @@ aside.side h4{margin:0 0 10px;font-size:17px}aside.side a{display:block;padding:
 .cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:70px}
 footer{background:var(--ink);color:#cfd8dc;padding:40px 0 24px;font-size:14px}footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:30px}
 footer h4{color:#fff;margin:0 0 12px}footer a{display:block;margin:5px 0}.copy{border-top:1px solid #36454b;margin-top:26px;padding-top:16px;text-align:center;color:#8a9a9f}
-@media(max-width:900px){.post{grid-template-columns:1fr}aside.side{position:static}.related,.hub{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}.post h1,.hub-hero h1{font-size:32px}footer .cols{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.related,.hub,.gquote .qgrid{grid-template-columns:1fr}}"""
+@media(max-width:900px){.post{grid-template-columns:1fr}aside.side{position:static}.related,.hub,.vgrid{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}.post h1,.hub-hero h1{font-size:32px}footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.related,.hub,.vgrid,.vgrid.v2,.gquote .qgrid{grid-template-columns:1fr}}"""
 
 def e(s): return html.escape(str(s), quote=True)
 
@@ -295,7 +318,7 @@ def render_post(p, posts):
 <div class="cta"><h4>Need a quote?</h4><p>Free samples (you only pay shipping), free cut-line proof, bulk in about 7 days.</p><a class="btn" href="#guide-quote">Get a Free Quote</a></div>
 </aside></div>
 <h2>Related guides</h2><div class="related" style="margin-bottom:60px">{''.join(card(x) for x in rel)}</div></div>
-""" + (LIGHTBOX if p.get("chart") else "") + foot()
+""" + (LIGHTBOX if (p.get("chart") or 'class="zoomable"' in p["html"]) else "") + foot()
 
 LIGHTBOX = """<div id="lb" aria-hidden="true"><img alt="Enlarged diagram"><button aria-label="Close">&times;</button></div>
 <script>(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
